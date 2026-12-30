@@ -23,7 +23,7 @@ Most common errors, with the number of apps:
 
 The table comes from `python -m evals.evaluate report`. The rules are in [How the Scoring Works](#how-the-scoring-works).
 
-The keyword version does worse than always giving the most common answer. Its weakest field is `verdict`. In 7 of its 13 wrong verdicts the right answer is `ready`, but words such as "contact sales" or "enterprise plan" somewhere on the page made it a gate. Language models have not been scored yet.
+The keyword version does worse than always giving the most common answer. Its weakest field is `verdict`. In 7 of its 13 wrong verdicts the right answer is `ready`, but words such as "contact sales" or "enterprise plan" somewhere on the page made it look gated. Language models have not been scored yet.
 
 The deliverable is a single self-contained case study page: [`index.html`](index.html).
 

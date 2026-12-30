@@ -539,10 +539,6 @@ def critic_pass(result: ResearchResult) -> list[str]:
     return flags
 
 
-class LlmError(RuntimeError):
-    """The model gave no usable answer."""
-
-
 @dataclass
 class LlmReply:
     """One checked answer, with what it took to get it."""
@@ -556,13 +552,34 @@ class LlmReply:
     output_tokens: int
 
 
+class LlmError(RuntimeError):
+    """The model gave no usable answer. ``reply`` holds the tokens if the call was billed."""
+
+    def __init__(self, message: str, reply: LlmReply | None = None) -> None:
+        super().__init__(message)
+        self.reply = reply
+
+
 def model_name() -> str:
     return os.getenv("OPENAI_MODEL") or DEFAULT_MODEL
 
 
+def unclosed(text: str) -> str:
+    """Page text that cannot end its own <page> block in the prompt."""
+    return re.sub(r"</(?=\s*page)", "<", text, flags=re.I)
+
+
+def make_client(max_retries: int = 2) -> Any:
+    from openai import OpenAI
+
+    return OpenAI(timeout=180, max_retries=max_retries)
+
+
 def build_messages(seed: AppSeed, pages: list[PageHit]) -> list[dict[str, str]]:
     docs = "\n\n".join(
-        f"<page url={json.dumps(page.url)}>\n{page.title}\n{page.text}\n</page>" for page in pages if page.ok
+        f"<page url={json.dumps(page.url)}>\n{unclosed(page.title)}\n{unclosed(page.text)}\n</page>"
+        for page in pages
+        if page.ok
     )
     if not docs:
         raise LlmError("no page text to read")
@@ -586,10 +603,7 @@ def ask_llm(
 ) -> LlmReply:
     """Ask the model for one answer in the fixed shape. Raises LlmError if there is none."""
     messages = build_messages(seed, pages)
-    if client is None:
-        from openai import OpenAI
-
-        client = OpenAI(timeout=180)
+    client = client or make_client()
     model = model or model_name()
     started = time.perf_counter()
     try:
@@ -607,19 +621,9 @@ def ask_llm(
         raise LlmError(f"the request failed ({type(exc).__name__})") from exc
     seconds = time.perf_counter() - started
 
-    choice = response.choices[0]
-    if choice.message.refusal:
-        raise LlmError("the model refused")
-    if choice.finish_reason != "stop":
-        raise LlmError(f"the answer is incomplete ({choice.finish_reason})")
-    try:
-        answer = check_answer(json.loads(choice.message.content or ""))
-    except ValueError as exc:
-        raise LlmError(f"the answer has the wrong shape: {exc}") from exc
-
     details = response.usage.prompt_tokens_details
-    return LlmReply(
-        answer=answer,
+    reply = LlmReply(
+        answer={},
         model=model,
         seconds=round(seconds, 2),
         input_tokens=response.usage.prompt_tokens,
@@ -627,6 +631,16 @@ def ask_llm(
         cache_write_tokens=getattr(details, "cache_write_tokens", None) or 0,
         output_tokens=response.usage.completion_tokens,
     )
+    choice = response.choices[0]
+    if choice.message.refusal:
+        raise LlmError("the model refused", reply)
+    if choice.finish_reason != "stop":
+        raise LlmError(f"the answer is incomplete ({choice.finish_reason})", reply)
+    try:
+        reply.answer = check_answer(json.loads(choice.message.content or ""))
+    except ValueError as exc:
+        raise LlmError(f"the answer has the wrong shape: {exc}", reply) from exc
+    return reply
 
 
 def maybe_llm_rewrite(

@@ -10,7 +10,8 @@
 The scoring rules are in the README. The page texts belong to the vendors, so they
 stay on your computer in evals/pages/. The repo stores their address, size, hash and
 the search terms that the keyword version found in them, which is enough to repeat the
-keyword run without the pages.
+keyword run without the pages. "check" therefore does not test how a page is read; that is
+in tests/test_page_reading.py.
 """
 
 from __future__ import annotations
@@ -19,6 +20,8 @@ import argparse
 import csv
 import hashlib
 import json
+import math
+import os
 import statistics
 import sys
 from collections import Counter
@@ -98,14 +101,23 @@ def text_path(url: str) -> Path:
     return PAGE_TEXTS / f"{hashlib.sha256(url.encode()).hexdigest()[:16]}.txt"
 
 
-def fetch(user_agent: str | None) -> None:
-    """Download the evidence pages of the verified apps, as the agent itself reads them."""
+def fetch(user_agent: str | None, allow_missing: bool = False) -> None:
+    """Download the evidence pages of the verified apps, as the agent itself reads them.
+
+    Nothing is saved if a page that had text before now has none, for example without
+    a connection: the page texts exist only on this computer.
+    """
     agent.USER_AGENT = user_agent or agent.USER_AGENT
     matrix = {row["app"]: row for row in read_csv(agent.ROOT / "data" / "apps_research.csv")}
     apps = list(dict.fromkeys(row["app"] for row in read_csv(GOLD)))
     jobs = [(app, url.strip()) for app in apps for url in matrix[app]["evidence"].split(";") if url.strip()]
     with ThreadPoolExecutor(6) as pool:
         hits = list(pool.map(lambda job: agent.fetch_page(job[1]), jobs))
+    had_text = {page["url"] for page in read_json(PAGES)["pages"] if page["characters"]} if PAGES.exists() else set()
+    lost = [url for (_, url), hit in zip(jobs, hits) if url in had_text and not hit.text]
+    if lost and not allow_missing:
+        raise EvalError("nothing was saved, because these pages had text before and now have none "
+                        "(--allow-missing saves anyway):\n" + "\n".join(lost))
 
     PAGE_TEXTS.mkdir(exist_ok=True)
     pages = []
@@ -163,8 +175,8 @@ def keyword_answers(with_text: bool = False) -> dict[str, dict[str, Any]]:
 
 
 def run_keyword() -> None:
-    answers = keyword_answers()
-    write_json(RESULTS / "keyword.json", {"name": "Keyword version", "answers": answers})
+    run = {"name": "Keyword version", "pages_fetched_at": read_json(PAGES)["fetched_at"], "answers": keyword_answers()}
+    write_json(RESULTS / "keyword.json", run)
 
 
 def cost_usd(price: dict[str, float], reply: agent.LlmReply) -> float:
@@ -177,6 +189,17 @@ def cost_usd(price: dict[str, float], reply: agent.LlmReply) -> float:
     ) / 1_000_000
 
 
+def load_run(model: str) -> dict[str, Any]:
+    """The saved run of a model, to be continued, or an empty one."""
+    path, fetched_at = RESULTS / f"{model}.json", read_json(PAGES)["fetched_at"]
+    if not path.exists():
+        return {"name": model, "pages_fetched_at": fetched_at, "answers": {}, "calls": {}, "errors": {}}
+    run = read_json(path)
+    if run["pages_fetched_at"] != fetched_at:
+        raise EvalError(f"{path.name} holds paid answers for other pages; move it away to start again")
+    return run
+
+
 def worst_case_usd(price: dict[str, float], characters: int) -> float:
     """Upper limit for the next call: one token per 2 characters and the longest answer allowed."""
     dearest_input = max(price["input"], price["cache_write"])
@@ -184,48 +207,53 @@ def worst_case_usd(price: dict[str, float], characters: int) -> float:
 
 
 def run_llm(model: str, max_usd: float, client: Any = None) -> None:
+    """Ask one model about every scored app that it has not answered yet.
+
+    An answer that is refused, cut off or in the wrong shape is a result: it is saved and
+    counts as wrong. A request that gets no answer is not a result: the run stops, and the
+    same command continues it later. The limit covers everything saved for this model.
+    """
+    if not (math.isfinite(max_usd) and max_usd > 0):
+        raise EvalError("--max-usd must be an amount above 0")
     prices = read_json(PRICES)["models"]
     if model not in prices:
         raise EvalError(f"add the price of {model} to {PRICES.name} first")
-    seeds, spent = seeds_by_app(), 0.0
-    answers: dict[str, Any] = {}
-    calls: dict[str, Any] = {}
-    errors: dict[str, str] = {}
-    run = {
-        "name": model,
-        "run_at": now(),
-        "pages_fetched_at": read_json(PAGES)["fetched_at"],
-        "answers": answers,
-        "calls": calls,
-        "errors": errors,
-    }
+    price, path, run, seeds = prices[model], RESULTS / f"{model}.json", load_run(model), seeds_by_app()
+    pages = {app: pages_of(app, with_text=True) for app in scored_apps()}
+    unreadable = [app for app, hits in pages.items() if not any(hit.ok for hit in hits)]
+    if unreadable:
+        raise EvalError(f"no page text for {', '.join(unreadable)}")
+
+    # No automatic retries: a repeated request could be billed without being counted.
+    client = client or agent.make_client(max_retries=0)
+    spent = sum(call["usd"] for call in run["calls"].values())
     for app in scored_apps():
-        pages = pages_of(app, with_text=True)
-        size = sum(len(message["content"]) for message in agent.build_messages(seeds[app], pages))
-        if spent + worst_case_usd(prices[model], size) > max_usd:
-            errors |= {name: "not run: spending limit" for name in scored_apps() if name not in answers | errors}
-            write_json(RESULTS / f"{model}.json", run)
+        if app in run["answers"] or app in run["errors"]:
+            continue
+        size = sum(len(message["content"]) for message in agent.build_messages(seeds[app], pages[app]))
+        if spent + worst_case_usd(price, size) > max_usd:
             raise EvalError(f"stopped before {app}: ${spent:.4f} spent and the next call could pass ${max_usd}")
         try:
-            reply = agent.ask_llm(seeds[app], pages, model, client, MAX_OUTPUT_TOKENS)
+            reply = agent.ask_llm(seeds[app], pages[app], model, client, MAX_OUTPUT_TOKENS)
+            run["answers"][app] = reply.answer
         except agent.LlmError as exc:
-            errors[app] = str(exc)
-            spent += worst_case_usd(prices[model], size)
-            write_json(RESULTS / f"{model}.json", run)
-            print(f"{app}: {exc}", file=sys.stderr)
-            continue
-        cost = cost_usd(prices[model], reply)
+            if exc.reply is None:
+                raise EvalError(f"{app}: {exc}. Run the same command again to continue.") from exc
+            reply = exc.reply
+            run["errors"][app] = str(exc)
+        cost = cost_usd(price, reply)
         spent += cost
-        answers[app] = reply.answer
-        calls[app] = {
+        run["calls"][app] = {
+            "at": now(),
             "seconds": reply.seconds,
             "input_tokens": reply.input_tokens,
             "cached_tokens": reply.cached_tokens,
+            "cache_write_tokens": reply.cache_write_tokens,
             "output_tokens": reply.output_tokens,
             "usd": round(cost, 6),
         }
-        write_json(RESULTS / f"{model}.json", run)
-        print(f"{app}: {reply.seconds} s, ${cost:.5f}")
+        write_json(path, run)
+        print(f"{app}: {run['errors'].get(app, 'answered')}, {reply.seconds} s, ${cost:.5f}")
 
 
 # ---------- scoring ----------
@@ -261,7 +289,13 @@ def scores(answers: dict[str, dict[str, Any]]) -> dict[str, tuple[int, int]]:
 
 
 def saved_runs() -> list[dict[str, Any]]:
+    """All saved runs, keyword version first. They must be complete and have read the same pages."""
     runs = [read_json(path) for path in sorted(RESULTS.glob("*.json"))]
+    for run in runs:
+        if run["pages_fetched_at"] != read_json(PAGES)["fetched_at"]:
+            raise EvalError(f"{run['name']} read other pages than the ones in {PAGES.name}; run it again")
+        if set(scored_apps()) - set(run["answers"]) - set(run.get("errors", {})):
+            raise EvalError(f"the run of {run['name']} is not complete; run it again")
     return sorted(runs, key=lambda run: run["name"] != "Keyword version")
 
 
@@ -294,7 +328,7 @@ def report() -> str:
 
 def readme_parts() -> tuple[str, str, str]:
     """The README before, inside and after the results marks."""
-    before, start, rest = README.read_text(encoding="utf-8").partition(MARKS[0])
+    before, start, rest = README.read_bytes().decode("utf-8").partition(MARKS[0])
     inside, end, after = rest.partition(MARKS[1])
     if not start or not end:
         raise EvalError("the README has no results section")
@@ -303,12 +337,25 @@ def readme_parts() -> tuple[str, str, str]:
 
 def write_report() -> None:
     before, _, after = readme_parts()
-    README.write_text(f"{before}{MARKS[0]}\n\n{report()}\n\n{MARKS[1]}{after}", encoding="utf-8")
+    newline = "\r\n" if "\r\n" in before else "\n"
+    table = f"\n\n{report()}\n\n".replace("\n", newline)
+    README.write_bytes(f"{before}{MARKS[0]}{table}{MARKS[1]}{after}".encode("utf-8"))
     print(report())
 
 
-def accept() -> None:
-    write_json(FLOORS, {run["name"]: {f: right for f, (right, _) in scores(run["answers"]).items()} for run in saved_runs()})
+def accept(allow_lower: bool) -> None:
+    old = read_json(FLOORS) if FLOORS.exists() else {}
+    new = {run["name"]: {f: right for f, (right, _) in scores(run["answers"]).items()} for run in saved_runs()}
+    lower = [
+        f"{name}, {field}: {floor} -> {new.get(name, {}).get(field, 'no result')}"
+        for name, floors in old.items()
+        for field, floor in floors.items()
+        if new.get(name, {}).get(field, -1) < floor
+    ]
+    if lower and not allow_lower:
+        raise EvalError("these floors would go down; use --allow-lower if that is right:\n" + "\n".join(lower))
+    write_json(FLOORS, new)
+    print("\n".join(["Saved the floors.", *lower]))
 
 
 def check() -> None:
@@ -326,7 +373,7 @@ def check() -> None:
                 problems.append(f"floors.json has no value for {name}, {field}")
             elif right < floor:
                 problems.append(f"{name}, {field}: {right}/{total} right, the floor is {floor}")
-    if readme_parts()[1].strip() != report():
+    if readme_parts()[1].replace("\r\n", "\n").strip() != report():
         problems.append("the README table is not the output of the report command")
     if problems:
         raise EvalError("\n".join(problems))
@@ -336,27 +383,31 @@ def check() -> None:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     commands = parser.add_subparsers(dest="command", required=True)
-    commands.add_parser("fetch").add_argument("--user-agent")
+    download = commands.add_parser("fetch")
+    download.add_argument("--user-agent")
+    download.add_argument("--allow-missing", action="store_true")
     commands.add_parser("keyword")
     llm = commands.add_parser("llm")
     llm.add_argument("--model", default=None, help="default: OPENAI_MODEL")
     llm.add_argument("--max-usd", type=float, required=True)
     commands.add_parser("report")
-    commands.add_parser("accept")
+    commands.add_parser("accept").add_argument("--allow-lower", action="store_true")
     commands.add_parser("check")
     args = parser.parse_args()
     agent.load_env_file()
     try:
         if args.command == "fetch":
-            fetch(args.user_agent)
+            fetch(args.user_agent, args.allow_missing)
         elif args.command == "keyword":
             run_keyword()
         elif args.command == "llm":
+            if not os.getenv("OPENAI_API_KEY"):
+                raise EvalError("the llm command needs OPENAI_API_KEY, in the environment or in .env")
             run_llm(args.model or agent.model_name(), args.max_usd)
         elif args.command == "report":
             write_report()
         elif args.command == "accept":
-            accept()
+            accept(args.allow_lower)
         else:
             check()
     except EvalError as exc:
