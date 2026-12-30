@@ -36,9 +36,9 @@ def test_every_checked_value_is_listed_once():
 
 def test_counts_in_the_readme():
     assert Counter(row["status"] for row in GOLD) == {
-        "scored": 80,
+        "scored": 77,
         "pending": 40,
-        "contradicted": 10,
+        "contradicted": 13,
         "unreadable": 4,
         "no_single_label": 1,
     }

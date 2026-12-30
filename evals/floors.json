@@ -2,9 +2,9 @@
  "Keyword version": {
   "auth_methods": 8,
   "access": 11,
-  "surface": 12,
+  "surface": 11,
   "mcp": 10,
   "verdict": 4,
-  "all": 45
+  "all": 44
  }
 }

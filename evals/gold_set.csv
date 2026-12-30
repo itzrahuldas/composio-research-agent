@@ -30,9 +30,9 @@ Slack|surface|Very broad Web API, Events API, Socket Mode, workflows and webhook
 Slack|mcp|Official and community MCP servers exist in the ecosystem; not core Slack-hosted product docs.|official|scored||
 Slack|verdict|Ready|ready|scored||
 Google Ads|auth_methods|OAuth2; developer token||contradicted|Google ended developer tokens on 9 September 2026; access is now tied to a Cloud project.|https://developers.google.com/google-ads/api/docs/access-levels
-Google Ads|access|Developer token is self-serve to request, but production/basic access requires Google review and manager account setup.|self_serve|scored||
+Google Ads|access|Developer token is self-serve to request, but production/basic access requires Google review and manager account setup.|self_serve|scored|The label holds, but the text is out of date: enabling the API in a Cloud project now gives test access.|https://developers.google.com/google-ads/api/docs/access-levels
 Google Ads|surface|Very broad Google Ads API with services, reports, GAQL, batch jobs and webhooks-like conversion uploads.|http|scored||
-Google Ads|mcp|No official MCP found.||contradicted|Google released its Google Ads API MCP server in October 2025.|https://developers.google.com/google-ads/api/docs/developer-toolkit/mcp-server
+Google Ads|mcp|No official MCP found.||contradicted|Google released its Google Ads API MCP server in October 2025.|https://developers.google.com/ads/blog/posts/2025/10/open-source-google-ads-api-mcp-server
 Google Ads|verdict|Ready with review|ready_with_gate|scored||
 Meta Ads|auth_methods|OAuth2 access tokens; system user tokens|key_or_token; oauth2|scored||
 Meta Ads|access|Docs are public, but advanced permissions require app review, business verification and asset access.|gated|scored|Judgement call: the matrix names public docs but no self-serve credentials.|
@@ -49,9 +49,9 @@ Shopify|access|Self-serve partner account, dev stores and app creation; producti
 Shopify|surface|Very broad Admin GraphQL/REST, Storefront API, Functions, webhooks and app extensions.|graphql; http|scored||
 Shopify|mcp|Official Shopify AI Toolkit and MCP resources exist.|official|scored||
 Shopify|verdict|Ready|ready|scored||
-Amazon Selling Partner|auth_methods|Login with Amazon OAuth2; AWS SigV4 IAM|oauth2|scored|Request signing (SigV4) is not scored.|
+Amazon Selling Partner|auth_methods|Login with Amazon OAuth2; AWS SigV4 IAM|oauth2|scored|The label holds, but the text is out of date: Amazon stopped requiring SigV4 and IAM in October 2023.|https://developer-docs.amazon.com/sp-api/changelog/sp-api-will-no-longer-require-aws-iam-or-aws-signature-version-4
 Amazon Selling Partner|access|Gated: developer profile, app registration/review, seller/vendor account and role approval required.|gated|scored||
-Amazon Selling Partner|surface|Very broad SP-API for orders, reports, catalog, listings, feeds, finance and notifications.||contradicted|The matrix leaves out GraphQL, which Amazon documents for its Data Kiosk API.|https://developer-docs.amazon.com/sp-api/
+Amazon Selling Partner|surface|Very broad SP-API for orders, reports, catalog, listings, feeds, finance and notifications.||contradicted|The matrix leaves out GraphQL, which Amazon documents for its Data Kiosk API.|https://developer-docs.amazon.com/sp-api/docs/data-kiosk-api
 Amazon Selling Partner|mcp|No official MCP found.||contradicted|Amazon's own samples repository ships MCP servers for the API.|https://github.com/amzn/selling-partner-api-samples
 Amazon Selling Partner|verdict|Outreach/review needed|outreach|scored||
 fanbasis|auth_methods|Unknown / no verified public API auth||pending|1 of this app's 5 values is unsupported; the files do not say which.|
@@ -81,7 +81,7 @@ GitHub|mcp|Official GitHub MCP server exists.|official|scored||
 GitHub|verdict|Ready|ready|scored||
 Cloudflare|auth_methods|API token; API key; OAuth for managed MCP|key_or_token; oauth2|scored||
 Cloudflare|access|Self-serve account/API tokens; some products require paid plans.|self_serve|scored||
-Cloudflare|surface|Extremely broad REST API across zones, DNS, Workers, Zero Trust, R2, D1 and more.|http|scored||
+Cloudflare|surface|Extremely broad REST API across zones, DNS, Workers, Zero Trust, R2, D1 and more.||contradicted|The matrix leaves out Cloudflare's GraphQL Analytics API.|https://developers.cloudflare.com/analytics/graphql-api/
 Cloudflare|mcp|Official Cloudflare managed MCP servers exist.|official|scored||
 Cloudflare|verdict|Ready|ready|scored||
 Snowflake|auth_methods|Key-pair JWT; OAuth; username/password; PAT/session tokens|key_or_token; oauth2|scored|Key-pair JWT and username/password are not scored.|
@@ -107,7 +107,7 @@ Stripe|verdict|Ready|ready|scored||
 Plaid|auth_methods|Client ID/secret; link token; OAuth flows with institutions|key_or_token|scored|Judgement call: the OAuth in the matrix text is the end user's bank login, not how API requests are authenticated.|
 Plaid|access|Self-serve sandbox; production requires application review and compliance approval.|self_serve|scored||
 Plaid|surface|Broad REST API for auth, transactions, identity, liabilities, investments, income and webhooks.|http|scored||
-Plaid|mcp|No official MCP found.||contradicted|Plaid announced its Dashboard MCP server in May 2025.|https://plaid.com/docs/resources/mcp/
+Plaid|mcp|No official MCP found.||contradicted|Plaid announced its Dashboard MCP server in May 2025.|https://plaid.com/blog/plaid-mcp-ai-assistant-claude/
 Plaid|verdict|Ready with review|ready_with_gate|scored||
 Paygent Connect|auth_methods|Gateway credentials / security key likely; exact public auth not verified||pending|2 of this app's 5 values are unsupported; the files do not say which.|
 Paygent Connect|access|Gated payment gateway access; public developer docs for this exact product were not verified.||pending|2 of this app's 5 values are unsupported; the files do not say which.|
@@ -130,7 +130,7 @@ Consensus|surface|API reference and MCP server are documented for search over re
 Consensus|mcp|Official Consensus MCP server exists.|official|scored||
 Consensus|verdict|Ready with plan|ready_with_gate|scored||
 Grain|auth_methods|Workspace access token; OAuth2|key_or_token; oauth2|scored||
-Grain|access|API docs are public; workspace API requires Business plan/admin access for broad workspace data.|gated|scored||
+Grain|access|API docs are public; workspace API requires Business plan/admin access for broad workspace data.||contradicted|Grain now offers personal access tokens on every plan, including Free.|https://support.grain.com/en/articles/15507288-grain-api
 Grain|surface|REST API covers meetings, recordings, notes/highlights and workspace data with OAuth/WAT modes.|http|scored||
 Grain|mcp|No official MCP found.||contradicted|Grain documents an official MCP server.|https://developers.grain.com/mcp
-Grain|verdict|Ready with plan|ready_with_gate|scored||
+Grain|verdict|Ready with plan||contradicted|The paid-plan gate behind this verdict now covers only workspace tokens.|https://support.grain.com/en/articles/15507288-grain-api

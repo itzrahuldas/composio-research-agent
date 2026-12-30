@@ -6,14 +6,14 @@ Take-home assignment for researching 100 requested apps as potential Composio to
 
 ## Results
 
-Each version read the same vendor pages and was scored on the same 80 checked values (18 apps, five fields).
+Every version is scored on the same 77 checked values (18 apps, five fields). The first row reads nothing and always gives the most common label; it is the rival to beat.
 
 <!-- results:start -->
 
 | Version | `auth_methods` | `access` | `surface` | `mcp` | `verdict` | All values | Cost | Median time per app |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| Always the most common answer | 12/17 | 12/18 | 13/16 | 11/11 | 9/18 | **57/80 (71%)** | free | no model call |
-| Keyword version | 8/17 | 11/18 | 12/16 | 10/11 | 4/18 | **45/80 (56%)** | free | no model call |
+| Always the most common answer | 12/17 | 12/17 | 12/15 | 11/11 | 9/17 | **56/77 (73%)** | free | no model call |
+| Keyword version | 8/17 | 11/17 | 11/15 | 10/11 | 4/17 | **44/77 (57%)** | free | no model call |
 
 Most common errors, with the number of apps:
 
@@ -23,7 +23,7 @@ Most common errors, with the number of apps:
 
 The table comes from `python -m evals.evaluate report`. The rules are in [How the Scoring Works](#how-the-scoring-works).
 
-The keyword version does worse than always giving the most common answer. Its weakest field is `verdict`, because it takes any mention of a review or a paid plan as a gate. Language models have not been scored yet.
+The keyword version does worse than always giving the most common answer. Its weakest field is `verdict`. In 7 of its 13 wrong verdicts the right answer is `ready`, but words such as "contact sales" or "enterprise plan" somewhere on the page made it a gate. Language models have not been scored yet.
 
 The deliverable is a single self-contained case study page: [`index.html`](index.html).
 
@@ -85,18 +85,19 @@ pytest
 python -m evals.evaluate check
 ```
 
-The check runs the keyword version again and scores all saved answers. It fails if a score falls below its floor in `evals/floors.json`, or if the table above is out of date. It needs no key and no network.
+The check scores all saved answers and runs the keyword version again from the search terms saved in `evals/pages.json`. It fails if a score falls below its floor in `evals/floors.json`, or if the table above is out of date. It needs no key and no network. It does not see how a page is turned into search terms; `tests/test_page_reading.py` covers that on a small test page.
 
-Score a language model. This costs money, and `--max-usd` is a hard limit:
+Score a language model. This costs money and needs `pip install -r requirements.txt` and `OPENAI_API_KEY` in `.env`:
 
 ```bash
 python -m evals.evaluate fetch
+python -m evals.evaluate keyword
 python -m evals.evaluate llm --model gpt-6-luna --max-usd 0.50
 python -m evals.evaluate report
 python -m evals.evaluate accept
 ```
 
-`fetch` downloads the pages again, so follow it with `python -m evals.evaluate keyword`; then all versions have read the same text. The page texts stay on your computer because they belong to the vendors. Prices are in `evals/prices.json`.
+The run stops before a call that could pass `--max-usd`, counting everything already spent on that model. If a request fails, the same command continues where it stopped and does not pay twice for saved answers. The page texts stay on your computer because they belong to the vendors. Prices are in `evals/prices.json`.
 
 Optional evidence smoke check:
 
@@ -137,23 +138,23 @@ Manual verification sampled 27 apps and 135 field checks across all 10 categorie
 
 The two totals are the column sums of `data/manual_verification.csv`; `python src/research_agent.py --build` puts them on the page.
 
-On 30 December 2026 the 95 values of the 19 fully supported apps were compared with the vendors' own pages again. Ten no longer match, eight of them in the `mcp` field. They are marked `contradicted` in `evals/gold_set.csv`, each with a link. The matrix and the case-study page still show the July values.
+On 30 December 2026 the values of the 19 fully supported apps were partly checked again: every `mcp` value and every gated `access` value on the vendors' pages, the other fields by searching the evidence pages for signs of a conflict. In 13 cases the vendor now says something that changes the label, eight of them in the `mcp` field. They are marked `contradicted` in `evals/gold_set.csv`, each with a link. Other values may be out of date too. The matrix and the case-study page still show the July values.
 
 ## How the Scoring Works
 
-These rules were written before any version was scored.
+The rules were set before the first run. After the keyword run, a review took three more outdated values out and reworded the `verdict` definitions to match how the matrix uses the words. No label was changed, and no language model had been run.
 
-**Gold set.** `evals/gold_set.csv` lists all 135 checked values with their label and status. 80 of them are scored:
+**Gold set.** `evals/gold_set.csv` lists all 135 checked values with their label and status. 77 of them are scored:
 
 | Status | Values | Reason |
 |---|---:|---|
-| `scored` | 80 | The manual check supported the value and nothing contradicts it. |
+| `scored` | 77 | The manual check supported the value, and the re-check found nothing that changes its label. |
 | `pending` | 40 | All values of the eight apps where the check found something unsupported. It found nine such values, but the files do not say which. |
-| `contradicted` | 10 | The vendor's own pages now say something else. |
+| `contradicted` | 13 | The vendor's own pages now say something that changes the label. |
 | `unreadable` | 4 | Salesforce's evidence pages return almost no text without JavaScript. |
 | `no_single_label` | 1 | The text for Otter AI's `surface` fits no label. |
 
-**Same input for every version.** Each version reads the same text: the evidence pages from the matrix, fetched once, at most 25,000 characters per page. The test measures how well a version reads pages, not how well it finds them.
+**Same input for every version.** The keyword version and the models read the same text: the evidence pages from the matrix, fetched once, at most 25,000 characters per page. The test measures how well a version reads pages, not how well it finds them.
 
 **Labels.** The matrix is free text, so every answer is turned into fixed labels. Their full definitions are in `src/labels.py`, and the model gets the same definitions.
 
@@ -165,11 +166,11 @@ These rules were written before any version was scored.
 | `mcp` | `official`, `none` | the label is the same; community servers count as `none` |
 | `verdict` | `ready`, `ready_with_gate`, `outreach`, `not_buildable` | the label is the same |
 
-**Points.** A value is right or wrong; there is no partial credit. "Unknown", a refused answer and a failed call count as wrong. Accuracy is right values divided by scored values.
+**Points.** A value is right or wrong; there is no partial credit. "Unknown" counts as wrong, and so does an answer that is refused, cut off or in the wrong shape. A request that never got an answer is sent again. Accuracy is right values divided by scored values. The cost includes answers that could not be used.
 
 **Rival to beat.** Every table includes a version that always gives the most common label of each field.
 
-**Limits.** The labels come from July 2026 and the pages from December. A few labels were judgement calls; they carry a note in the file. Some answers may not be on the evidence pages at all, so 100% may be out of reach. All 11 scored `mcp` values are `official`, so that field cannot show false alarms. One value is worth 1.25 points, so small gaps between versions mean little.
+**Limits.** The labels come from July 2026 and the pages from December. A few labels were judgement calls; they carry a note in the file. Some answers may not be on the evidence pages at all, so 100% may be out of reach. All 11 scored `mcp` values are `official`, so that field cannot show false alarms. One value is worth 1.3 points, so small gaps between versions mean little.
 
 ## Notes on Honesty
 

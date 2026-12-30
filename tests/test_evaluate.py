@@ -20,22 +20,22 @@ def perfect_answers():
 
 
 def test_perfect_answers_score_100_percent():
-    assert evaluate.scores(perfect_answers())["all"] == (80, 80)
+    assert evaluate.scores(perfect_answers())["all"] == (77, 77)
     assert evaluate.mistakes(perfect_answers()) == []
 
 
 def test_one_wrong_value_costs_one_point():
     answers = perfect_answers()
     answers["GitHub"]["surface"] = ["http"]
-    assert evaluate.scores(answers)["surface"] == (15, 16)
-    assert evaluate.scores(answers)["all"] == (79, 80)
+    assert evaluate.scores(answers)["surface"] == (14, 15)
+    assert evaluate.scores(answers)["all"] == (76, 77)
     assert evaluate.mistakes(answers) == [("GitHub", "surface", "graphql; http", "http")]
 
 
 def test_an_app_without_an_answer_counts_as_wrong():
     answers = perfect_answers()
     del answers["Slack"]
-    assert evaluate.scores(answers)["all"] == (75, 80)
+    assert evaluate.scores(answers)["all"] == (72, 77)
 
 
 def test_order_repeats_and_unscored_labels_do_not_matter():

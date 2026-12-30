@@ -34,9 +34,11 @@ CHOICES: dict[str, dict[str, str]] = {
         "none": "the pages show no MCP server from the vendor",
     },
     "verdict": {
-        "ready": "an agent toolkit can be built today with self-serve credentials",
-        "ready_with_gate": "it can be built, but production use first needs a review, a paid plan or an admin step",
-        "outreach": "it needs a paid contract, partner approval or a talk with the vendor before any work can start",
+        "ready": "a toolkit can be built and used with self-serve credentials; verifying the account, a review for "
+        "the vendor's marketplace or the approval of a customer's own admin is not a gate",
+        "ready_with_gate": "building and testing can start, but production use first needs the vendor's review, "
+        "a paid plan or an account that an admin sets up",
+        "outreach": "nothing can be built or tested before a paid subscription, a partner approval or a contract",
         "not_buildable": "there is no public API to build on",
         "unknown": "the pages do not say",
     },
