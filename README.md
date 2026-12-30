@@ -83,6 +83,42 @@ Manual verification sampled 27 apps and 135 field checks across all 10 categorie
 - Final repaired pass: 126/135 supported fields.
 - Remaining uncertainty is explicitly labeled `Low` or `Medium` confidence in the HTML table.
 
+The two totals are the column sums of `data/manual_verification.csv`; `python src/research_agent.py --build` puts them on the page.
+
+On 30 December 2026 the 95 values of the 19 fully supported apps were compared with the vendors' own pages again. Ten no longer match, eight of them in the `mcp` field. They are marked `contradicted` in `evals/gold_set.csv`, each with a link. The matrix and the case-study page still show the July values.
+
+## How the Scoring Works
+
+These rules were written before any version was scored.
+
+**Gold set.** `evals/gold_set.csv` lists all 135 checked values with their label and status. 80 of them are scored:
+
+| Status | Values | Reason |
+|---|---:|---|
+| `scored` | 80 | The manual check supported the value and nothing contradicts it. |
+| `pending` | 40 | All values of the eight apps where the check found something unsupported. It found nine such values, but the files do not say which. |
+| `contradicted` | 10 | The vendor's own pages now say something else. |
+| `unreadable` | 4 | Salesforce's evidence pages return almost no text without JavaScript. |
+| `no_single_label` | 1 | The text for Otter AI's `surface` fits no label. |
+
+**Same input for every version.** Each version reads the same text: the evidence pages from the matrix, fetched once, at most 25,000 characters per page. The test measures how well a version reads pages, not how well it finds them.
+
+**Labels.** The matrix is free text, so every answer is turned into fixed labels. Their full definitions are in `src/labels.py`, and the model gets the same definitions.
+
+| Field | Labels | Right when |
+|---|---|---|
+| `auth_methods` | `oauth2`, `key_or_token` | both are given or left out correctly; other methods are not scored |
+| `access` | `self_serve`, `gated`, `no_public_access` | the label is the same; a sandbox, trial or free tier counts as self-serve |
+| `surface` | `http`, `graphql` | both are given or left out correctly; webhooks and SDKs are not scored |
+| `mcp` | `official`, `none` | the label is the same; community servers count as `none` |
+| `verdict` | `ready`, `ready_with_gate`, `outreach`, `not_buildable` | the label is the same |
+
+**Points.** A value is right or wrong; there is no partial credit. "Unknown", a refused answer and a failed call count as wrong. Accuracy is right values divided by scored values.
+
+**Rival to beat.** Every table includes a version that always gives the most common label of each field.
+
+**Limits.** The labels come from July 2026 and the pages from December. A few labels were judgement calls; they carry a note in the file. Some answers may not be on the evidence pages at all, so 100% may be out of reach. All 11 scored `mcp` values are `official`, so that field cannot show false alarms. One value is worth 1.25 points, so small gaps between versions mean little.
+
 ## Notes on Honesty
 
 Rows like Pumble, FanBasis, Waterfall.io, Paygent Connect, PitchBook and NotebookLM are intentionally not forced into "ready" status. If public docs or self-serve credentials were not verified, the blocker is the finding.

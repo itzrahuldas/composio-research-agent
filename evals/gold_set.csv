@@ -1,0 +1,136 @@
+app|field|matrix_value|label|status|note|link
+Salesforce|auth_methods|OAuth2; JWT bearer; session token|oauth2|unreadable|Both evidence pages return almost no text without JavaScript.|
+Salesforce|access|Self-serve developer signup/trial, but production org scopes and connected-app approval are admin controlled.|self_serve|unreadable|Both evidence pages return almost no text without JavaScript.|
+Salesforce|surface|Very broad REST, SOAP, Bulk, Streaming, Metadata and Pub/Sub APIs.|http|unreadable|Both evidence pages return almost no text without JavaScript.|
+Salesforce|mcp|No official product MCP found; community Salesforce MCP wrappers exist.||contradicted|Salesforce hosts its own MCP servers; generally available since April 2026.|https://developer.salesforce.com/blogs/2026/04/salesforce-hosted-mcp-servers-are-now-generally-available
+Salesforce|verdict|Ready|ready|unreadable|Both evidence pages return almost no text without JavaScript.|
+Attio|auth_methods|Bearer API token; OAuth2 for public apps|key_or_token; oauth2|scored||
+Attio|access|Self-serve workspace tokens; OAuth app distribution still needs app setup/review.|self_serve|scored||
+Attio|surface|REST API is solid for objects, records, lists, notes, tasks and webhooks.|http|scored||
+Attio|mcp|No official MCP found.||contradicted|Attio documents its own hosted MCP server.|https://docs.attio.com/mcp/overview
+Attio|verdict|Ready|ready|scored||
+DealCloud|auth_methods|OAuth2 client credentials / bearer token||pending|1 of this app's 5 values is unsupported; the files do not say which.|
+DealCloud|access|Gated to DealCloud customers; API credentials are issued for tenant implementations.||pending|1 of this app's 5 values is unsupported; the files do not say which.|
+DealCloud|surface|Documented REST API is broad for objects, records, users, notes and files.||pending|1 of this app's 5 values is unsupported; the files do not say which.|
+DealCloud|mcp|No official MCP found.||pending|1 of this app's 5 values is unsupported; the files do not say which.|
+DealCloud|verdict|Outreach needed||pending|1 of this app's 5 values is unsupported; the files do not say which.|
+Pylon|auth_methods|API key / bearer token||pending|1 of this app's 5 values is unsupported; the files do not say which.|
+Pylon|access|Docs are public, but product access usually starts through a demo/sales-led workspace.||pending|1 of this app's 5 values is unsupported; the files do not say which.|
+Pylon|surface|REST API is documented for customers, issues, users, messages and webhooks.||pending|1 of this app's 5 values is unsupported; the files do not say which.|
+Pylon|mcp|No official MCP found.||pending|1 of this app's 5 values is unsupported; the files do not say which.|
+Pylon|verdict|Ready with access||pending|1 of this app's 5 values is unsupported; the files do not say which.|
+Pumble|auth_methods|Unknown / no verified public API auth||pending|1 of this app's 5 values is unsupported; the files do not say which.|
+Pumble|access|No verified public developer API documentation found; integrations are mostly app-level/Zapier-style.||pending|1 of this app's 5 values is unsupported; the files do not say which.|
+Pumble|surface|No public REST or GraphQL surface verified from official docs.||pending|1 of this app's 5 values is unsupported; the files do not say which.|
+Pumble|mcp|No official MCP found.||pending|1 of this app's 5 values is unsupported; the files do not say which.|
+Pumble|verdict|Not buildable yet||pending|1 of this app's 5 values is unsupported; the files do not say which.|
+Slack|auth_methods|OAuth2; bot/user tokens; app-level tokens|key_or_token; oauth2|scored||
+Slack|access|Self-serve Slack app creation; workspace admin approval may be required.|self_serve|scored||
+Slack|surface|Very broad Web API, Events API, Socket Mode, workflows and webhooks.|http|scored||
+Slack|mcp|Official and community MCP servers exist in the ecosystem; not core Slack-hosted product docs.|official|scored||
+Slack|verdict|Ready|ready|scored||
+Google Ads|auth_methods|OAuth2; developer token||contradicted|Google ended developer tokens on 9 September 2026; access is now tied to a Cloud project.|https://developers.google.com/google-ads/api/docs/access-levels
+Google Ads|access|Developer token is self-serve to request, but production/basic access requires Google review and manager account setup.|self_serve|scored||
+Google Ads|surface|Very broad Google Ads API with services, reports, GAQL, batch jobs and webhooks-like conversion uploads.|http|scored||
+Google Ads|mcp|No official MCP found.||contradicted|Google released its Google Ads API MCP server in October 2025.|https://developers.google.com/google-ads/api/docs/developer-toolkit/mcp-server
+Google Ads|verdict|Ready with review|ready_with_gate|scored||
+Meta Ads|auth_methods|OAuth2 access tokens; system user tokens|key_or_token; oauth2|scored||
+Meta Ads|access|Docs are public, but advanced permissions require app review, business verification and asset access.|gated|scored|Judgement call: the matrix names public docs but no self-serve credentials.|
+Meta Ads|surface|Very broad Graph/Marketing APIs for campaign management, insights, creatives and audiences.|http|scored|The Graph API is an HTTP API, not GraphQL.|
+Meta Ads|mcp|No official MCP found.||contradicted|Meta opened its ads MCP server to developers on 16 July 2026, three days after the matrix was written.|https://developers.facebook.com/blog/post/2026/07/16/meta-ads-mcp-server/
+Meta Ads|verdict|Ready with review|ready_with_gate|scored||
+systeme.io|auth_methods|Public API key / bearer token||pending|1 of this app's 5 values is unsupported; the files do not say which.|
+systeme.io|access|Public API keys are self-serve in account settings; plan/feature limits may apply.||pending|1 of this app's 5 values is unsupported; the files do not say which.|
+systeme.io|surface|Documented REST API for selected contacts, tags, funnels, sales and course resources.||pending|1 of this app's 5 values is unsupported; the files do not say which.|
+systeme.io|mcp|Official MCP-style endpoint is documented by the vendor ecosystem; REST API is agent-friendly.||pending|1 of this app's 5 values is unsupported; the files do not say which.|
+systeme.io|verdict|Ready||pending|1 of this app's 5 values is unsupported; the files do not say which.|
+Shopify|auth_methods|OAuth2; Admin API access tokens|key_or_token; oauth2|scored||
+Shopify|access|Self-serve partner account, dev stores and app creation; production marketplace has review.|self_serve|scored||
+Shopify|surface|Very broad Admin GraphQL/REST, Storefront API, Functions, webhooks and app extensions.|graphql; http|scored||
+Shopify|mcp|Official Shopify AI Toolkit and MCP resources exist.|official|scored||
+Shopify|verdict|Ready|ready|scored||
+Amazon Selling Partner|auth_methods|Login with Amazon OAuth2; AWS SigV4 IAM|oauth2|scored|Request signing (SigV4) is not scored.|
+Amazon Selling Partner|access|Gated: developer profile, app registration/review, seller/vendor account and role approval required.|gated|scored||
+Amazon Selling Partner|surface|Very broad SP-API for orders, reports, catalog, listings, feeds, finance and notifications.||contradicted|The matrix leaves out GraphQL, which Amazon documents for its Data Kiosk API.|https://developer-docs.amazon.com/sp-api/
+Amazon Selling Partner|mcp|No official MCP found.||contradicted|Amazon's own samples repository ships MCP servers for the API.|https://github.com/amzn/selling-partner-api-samples
+Amazon Selling Partner|verdict|Outreach/review needed|outreach|scored||
+fanbasis|auth_methods|Unknown / no verified public API auth||pending|1 of this app's 5 values is unsupported; the files do not say which.|
+fanbasis|access|No public developer API docs found; website is public but docs/auth were not discoverable.||pending|1 of this app's 5 values is unsupported; the files do not say which.|
+fanbasis|surface|No verified public REST/GraphQL surface.||pending|1 of this app's 5 values is unsupported; the files do not say which.|
+fanbasis|mcp|No official MCP found.||pending|1 of this app's 5 values is unsupported; the files do not say which.|
+fanbasis|verdict|Not buildable yet||pending|1 of this app's 5 values is unsupported; the files do not say which.|
+Ahrefs|auth_methods|API token|key_or_token|scored||
+Ahrefs|access|Gated to paid API subscriptions/eligible plans; not generally free self-serve.|gated|scored||
+Ahrefs|surface|Documented API is broad for SEO metrics but commercially gated.|http|scored||
+Ahrefs|mcp|No official MCP found.||contradicted|Ahrefs documents its own hosted MCP server.|https://docs.ahrefs.com/mcp/docs/introduction
+Ahrefs|verdict|Outreach/paid needed|outreach|scored||
+Firecrawl|auth_methods|API key|key_or_token|scored||
+Firecrawl|access|Self-serve API key/free tier; paid plans for volume.|self_serve|scored||
+Firecrawl|surface|REST API focused on scrape, crawl, map, search and extraction jobs.|http|scored||
+Firecrawl|mcp|Official Firecrawl MCP server exists.|official|scored||
+Firecrawl|verdict|Ready|ready|scored||
+Waterfall.io|auth_methods|Unknown / partner-issued credentials likely||pending|1 of this app's 5 values is unsupported; the files do not say which.|
+Waterfall.io|access|No public API docs found; product appears sales-led/partner gated.||pending|1 of this app's 5 values is unsupported; the files do not say which.|
+Waterfall.io|surface|No verified public API surface.||pending|1 of this app's 5 values is unsupported; the files do not say which.|
+Waterfall.io|mcp|No official MCP found.||pending|1 of this app's 5 values is unsupported; the files do not say which.|
+Waterfall.io|verdict|Outreach needed||pending|1 of this app's 5 values is unsupported; the files do not say which.|
+GitHub|auth_methods|OAuth2; GitHub App; fine-grained PAT|key_or_token; oauth2|scored||
+GitHub|access|Self-serve developer apps and tokens; org admins may restrict app installation.|self_serve|scored||
+GitHub|surface|Very broad REST and GraphQL APIs plus webhooks and GitHub Apps.|graphql; http|scored||
+GitHub|mcp|Official GitHub MCP server exists.|official|scored||
+GitHub|verdict|Ready|ready|scored||
+Cloudflare|auth_methods|API token; API key; OAuth for managed MCP|key_or_token; oauth2|scored||
+Cloudflare|access|Self-serve account/API tokens; some products require paid plans.|self_serve|scored||
+Cloudflare|surface|Extremely broad REST API across zones, DNS, Workers, Zero Trust, R2, D1 and more.|http|scored||
+Cloudflare|mcp|Official Cloudflare managed MCP servers exist.|official|scored||
+Cloudflare|verdict|Ready|ready|scored||
+Snowflake|auth_methods|Key-pair JWT; OAuth; username/password; PAT/session tokens|key_or_token; oauth2|scored|Key-pair JWT and username/password are not scored.|
+Snowflake|access|Self-serve trials exist, but org/account/admin setup is required for production.|self_serve|scored||
+Snowflake|surface|Broad SQL API, Snowpark, REST APIs, drivers and Native Apps.|http|scored||
+Snowflake|mcp|Official/community Snowflake MCP resources exist but account setup is still required.|official|scored||
+Snowflake|verdict|Ready with admin|ready_with_gate|scored||
+Notion|auth_methods|OAuth2; internal integration token|key_or_token; oauth2|scored||
+Notion|access|Self-serve integrations; page/database access must be granted by workspace users.|self_serve|scored||
+Notion|surface|Broad REST API for pages, databases, blocks, comments, users and search.|http|scored||
+Notion|mcp|Official MCP connector exists in ecosystem; Notion API is agent-ready.|official|scored||
+Notion|verdict|Ready|ready|scored||
+Linear|auth_methods|OAuth2; personal API key|key_or_token; oauth2|scored||
+Linear|access|Self-serve API keys and OAuth apps.|self_serve|scored||
+Linear|surface|GraphQL API is broad for issues, teams, projects, cycles, comments and webhooks.|graphql|scored||
+Linear|mcp|Official Linear MCP server is available.|official|scored||
+Linear|verdict|Ready|ready|scored||
+Stripe|auth_methods|Secret API key; restricted key; OAuth2 for Connect|key_or_token; oauth2|scored||
+Stripe|access|Self-serve developer account/test mode; live mode requires business verification.|self_serve|scored||
+Stripe|surface|Very broad REST API for payments, customers, subscriptions, Connect, billing and treasury.|http|scored||
+Stripe|mcp|Official/community Stripe MCP resources exist.|official|scored||
+Stripe|verdict|Ready|ready|scored||
+Plaid|auth_methods|Client ID/secret; link token; OAuth flows with institutions|key_or_token|scored|Judgement call: the OAuth in the matrix text is the end user's bank login, not how API requests are authenticated.|
+Plaid|access|Self-serve sandbox; production requires application review and compliance approval.|self_serve|scored||
+Plaid|surface|Broad REST API for auth, transactions, identity, liabilities, investments, income and webhooks.|http|scored||
+Plaid|mcp|No official MCP found.||contradicted|Plaid announced its Dashboard MCP server in May 2025.|https://plaid.com/docs/resources/mcp/
+Plaid|verdict|Ready with review|ready_with_gate|scored||
+Paygent Connect|auth_methods|Gateway credentials / security key likely; exact public auth not verified||pending|2 of this app's 5 values are unsupported; the files do not say which.|
+Paygent Connect|access|Gated payment gateway access; public developer docs for this exact product were not verified.||pending|2 of this app's 5 values are unsupported; the files do not say which.|
+Paygent Connect|surface|NMI has public gateway docs, but Paygent Connect-specific API surface was not confirmed.||pending|2 of this app's 5 values are unsupported; the files do not say which.|
+Paygent Connect|mcp|No official MCP found.||pending|2 of this app's 5 values are unsupported; the files do not say which.|
+Paygent Connect|verdict|Outreach needed||pending|2 of this app's 5 values are unsupported; the files do not say which.|
+NotebookLM|auth_methods|No public NotebookLM API; Gemini APIs use API key/OAuth separately||pending|1 of this app's 5 values is unsupported; the files do not say which.|
+NotebookLM|access|NotebookLM itself is not a public developer API; related Gemini/Workspace APIs are self-serve.||pending|1 of this app's 5 values is unsupported; the files do not say which.|
+NotebookLM|surface|No verified NotebookLM REST API; build against Gemini/Drive/Docs instead, not NotebookLM directly.||pending|1 of this app's 5 values is unsupported; the files do not say which.|
+NotebookLM|mcp|No official NotebookLM MCP found.||pending|1 of this app's 5 values is unsupported; the files do not say which.|
+NotebookLM|verdict|Not buildable directly||pending|1 of this app's 5 values is unsupported; the files do not say which.|
+Otter AI|auth_methods|MCP OAuth/session auth; admin APIs/webhooks for workspace customers|oauth2|scored|Judgement call: the matrix names no key for the admin APIs.|
+Otter AI|access|MCP help docs are public; admin APIs/webhooks require workspace/admin or account manager access.|gated|scored||
+Otter AI|surface|MCP server and workspace webhooks are documented; broad public REST API is limited/gated.||no_single_label|The matrix names an MCP server, webhooks and a gated REST API, but no clear API style.|
+Otter AI|mcp|Official Otter MCP server exists.|official|scored||
+Otter AI|verdict|Ready with account|ready_with_gate|scored||
+Consensus|auth_methods|API key / bearer token; OAuth requested for some integrations|key_or_token; oauth2|scored|Judgement call: OAuth is named for some integrations, so it counts.|
+Consensus|access|API/MCP docs are public, but commercial API access may require account/payment.|gated|scored|Judgement call: the matrix says an account or payment may be required.|
+Consensus|surface|API reference and MCP server are documented for search over research papers.|http|scored||
+Consensus|mcp|Official Consensus MCP server exists.|official|scored||
+Consensus|verdict|Ready with plan|ready_with_gate|scored||
+Grain|auth_methods|Workspace access token; OAuth2|key_or_token; oauth2|scored||
+Grain|access|API docs are public; workspace API requires Business plan/admin access for broad workspace data.|gated|scored||
+Grain|surface|REST API covers meetings, recordings, notes/highlights and workspace data with OAuth/WAT modes.|http|scored||
+Grain|mcp|No official MCP found.||contradicted|Grain documents an official MCP server.|https://developers.grain.com/mcp
+Grain|verdict|Ready with plan|ready_with_gate|scored||
