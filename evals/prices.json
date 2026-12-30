@@ -1,0 +1,10 @@
+{
+  "source": "https://developers.openai.com/api/docs/pricing",
+  "checked_on": "2026-12-30",
+  "unit": "USD per 1M tokens, Standard tier, requests up to 272,000 input tokens",
+  "models": {
+    "gpt-6-luna": {"input": 0.10, "cached_input": 0.01, "cache_write": 0.125, "output": 0.50},
+    "gpt-6.1-terra": {"input": 1.00, "cached_input": 0.05, "cache_write": 1.25, "output": 5.00},
+    "gpt-6.2-sol": {"input": 2.00, "cached_input": 0.10, "cache_write": 2.50, "output": 10.00}
+  }
+}

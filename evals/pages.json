@@ -1,0 +1,1012 @@
+{
+ "fetched_at": "2026-12-30T13:56:30+00:00",
+ "vocabulary": [
+  "access key",
+  "access token",
+  "account manager",
+  "admin approval",
+  "agent",
+  "ai toolkit",
+  "api key",
+  "api reference",
+  "apikey",
+  "app review",
+  "approval",
+  "async",
+  "authorization code",
+  "aws signature",
+  "basic auth",
+  "basic authentication",
+  "batch",
+  "bearer",
+  "bulk",
+  "business verification",
+  "cli",
+  "client credentials",
+  "client library",
+  "coming soon",
+  "command line",
+  "contact sales",
+  "create an app",
+  "create api key",
+  "customer account",
+  "developer account",
+  "developer token",
+  "endpoint",
+  "enterprise plan",
+  "free trial",
+  "generate api key",
+  "graphql",
+  "hmac",
+  "hmac signature",
+  "http api",
+  "job",
+  "json web token",
+  "jwt",
+  "llms.txt",
+  "local cli",
+  "mcp",
+  "mcp server",
+  "model context protocol",
+  "no authentication",
+  "no public api",
+  "not available",
+  "oauth 2",
+  "oauth2",
+  "paid plan",
+  "partner account",
+  "partner portal",
+  "pat",
+  "personal access token",
+  "private key",
+  "refresh token",
+  "request access",
+  "rest api",
+  "sandbox",
+  "sdk",
+  "server-card",
+  "sign up",
+  "signed request",
+  "sigv4",
+  "username:password",
+  "verify your business",
+  "webhook",
+  "webhooks",
+  "x-api-key"
+ ],
+ "pages": [
+  {
+   "app": "Salesforce",
+   "url": "https://developer.salesforce.com/docs/apis",
+   "title": "API Library | Salesforce Developers",
+   "status": 200,
+   "characters": 51,
+   "sha256": "36d0cf9958d7fcd314affbcb9be7ab393b47b45e6b28f6dd44c1fc240901b2b2",
+   "terms_found": []
+  },
+  {
+   "app": "Salesforce",
+   "url": "https://help.salesforce.com/s/articleView?id=platform.remoteaccess_oauth_flows.htm&type=5",
+   "title": "Salesforce Help",
+   "status": 200,
+   "characters": 62,
+   "sha256": "d85a7e6c93530ef549cdb49e124ee7e7759ddbbcc8fc512e93b1192e92a3d4ed",
+   "terms_found": []
+  },
+  {
+   "app": "Attio",
+   "url": "https://docs.attio.com/rest-api/overview",
+   "title": "Overview - Attio Docs",
+   "status": 200,
+   "characters": 25000,
+   "sha256": "6fe43b06140f254d0d01276bb229c7c672ca7baeba2c30e5177277b91c512c94",
+   "terms_found": [
+    "access token",
+    "agent",
+    "endpoint",
+    "jwt",
+    "llms.txt",
+    "mcp",
+    "oauth 2",
+    "rest api",
+    "sandbox",
+    "sdk",
+    "webhook",
+    "webhooks"
+   ]
+  },
+  {
+   "app": "Attio",
+   "url": "https://docs.attio.com/rest-api/guides/authentication",
+   "title": "Authenticating requests - Attio Docs",
+   "status": 200,
+   "characters": 25000,
+   "sha256": "7c224629ce94fd9d92f50192bb5b7df169f984ec653b457417cad07f41960fad",
+   "terms_found": [
+    "access token",
+    "agent",
+    "api key",
+    "authorization code",
+    "basic auth",
+    "basic authentication",
+    "bearer",
+    "endpoint",
+    "jwt",
+    "llms.txt",
+    "mcp",
+    "oauth 2",
+    "rest api",
+    "sandbox",
+    "sdk",
+    "webhook",
+    "webhooks"
+   ]
+  },
+  {
+   "app": "DealCloud",
+   "url": "https://api.docs.dealcloud.com/",
+   "title": "Dealcloud Developer Documentation - DealCloud API Docs",
+   "status": 200,
+   "characters": 3312,
+   "sha256": "6234ccbb5d7d194d20ba95aade88ee68874681c6961122b2df040c0a8b3a6ab8",
+   "terms_found": [
+    "api key",
+    "api reference",
+    "async",
+    "bulk",
+    "mcp",
+    "mcp server",
+    "sdk"
+   ]
+  },
+  {
+   "app": "DealCloud",
+   "url": "https://www.dealcloud.com/",
+   "title": "The AI-powered deal and relationship intelligence platform",
+   "status": 200,
+   "characters": 25000,
+   "sha256": "39d9a77f3d7740348da68eacd902063432f8e2c4f37ec98f6e18ff4bea343c3d",
+   "terms_found": [
+    "agent",
+    "approval"
+   ]
+  },
+  {
+   "app": "Pylon",
+   "url": "https://docs.usepylon.com/pylon-docs/",
+   "title": "Introduction | Pylon",
+   "status": 200,
+   "characters": 2754,
+   "sha256": "5c5ae75f899b2504cb28536a4a9bfa0558a5d4b6a802d50f5218082e4cbdf658",
+   "terms_found": [
+    "agent",
+    "approval",
+    "llms.txt",
+    "mcp",
+    "webhook",
+    "webhooks"
+   ]
+  },
+  {
+   "app": "Pylon",
+   "url": "https://usepylon.com/",
+   "title": "Pylon: Agentic B2B Support",
+   "status": 200,
+   "characters": 7839,
+   "sha256": "6d8c9b6904566907bc4d5bee83b9b8443bc8a0a42a08de48b48a326638d246bc",
+   "terms_found": [
+    "agent",
+    "mcp",
+    "model context protocol"
+   ]
+  },
+  {
+   "app": "Pumble",
+   "url": "https://pumble.com/help/",
+   "title": "Homepage - Pumble Help",
+   "status": 200,
+   "characters": 1870,
+   "sha256": "ce0737b0ba8b43fbe0732091b9065164bef3501a2a5927ba1cb2999b6ce6b341",
+   "terms_found": [
+    "mcp",
+    "mcp server",
+    "sign up"
+   ]
+  },
+  {
+   "app": "Pumble",
+   "url": "https://pumble.com/integrations/",
+   "title": "",
+   "status": 403,
+   "characters": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "terms_found": []
+  },
+  {
+   "app": "Slack",
+   "url": "https://api.slack.com/apis",
+   "title": "Slack APIs | Slack Developer Docs",
+   "status": 200,
+   "characters": 4400,
+   "sha256": "34dab127e5003f13eff7a8b2bcd4cf9f78be5cdb947c661d26f6a4064cee2d09",
+   "terms_found": [
+    "agent",
+    "api reference",
+    "cli",
+    "create an app",
+    "endpoint",
+    "llms.txt",
+    "mcp"
+   ]
+  },
+  {
+   "app": "Slack",
+   "url": "https://api.slack.com/authentication",
+   "title": "Authentication overview | Slack Developer Docs",
+   "status": 200,
+   "characters": 3121,
+   "sha256": "f34909713c6ddf01eddb6e29e73ef35bd45436f06163b76324c8fc507d8186a8",
+   "terms_found": [
+    "access token",
+    "agent",
+    "authorization code",
+    "cli",
+    "create an app",
+    "llms.txt",
+    "mcp",
+    "oauth 2",
+    "request access"
+   ]
+  },
+  {
+   "app": "Google Ads",
+   "url": "https://developers.google.com/google-ads/api/docs/start",
+   "title": "Introduction to the Google Ads API | Google for Developers",
+   "status": 200,
+   "characters": 13045,
+   "sha256": "20f875c94c892aa59ebf6714c21ac17a0594a6c6c1f9cfb8d44069f8eb31e426",
+   "terms_found": [
+    "agent",
+    "approval",
+    "async",
+    "batch",
+    "bulk",
+    "client library",
+    "developer token",
+    "mcp",
+    "mcp server",
+    "oauth 2"
+   ]
+  },
+  {
+   "app": "Google Ads",
+   "url": "https://developers.google.com/google-ads/api/docs/access-levels",
+   "title": "Access levels and permissible use | Google Ads API | Google for Developers",
+   "status": 200,
+   "characters": 14002,
+   "sha256": "14e7ee15059fcaeb7a6b056ebc91f65b0e9742e5b44fc8704e5fa57fea07c9ba",
+   "terms_found": [
+    "approval",
+    "client credentials",
+    "client library",
+    "developer token",
+    "mcp",
+    "mcp server"
+   ]
+  },
+  {
+   "app": "Meta Ads",
+   "url": "https://developers.facebook.com/docs/marketing-apis",
+   "title": "Marketing API | Meta | Meta for Developers",
+   "status": 200,
+   "characters": 5215,
+   "sha256": "cfa958177be94a3d05f1fc3338ff69a30c0b422bbb02e7640444b1e242499ba0",
+   "terms_found": [
+    "access token",
+    "async"
+   ]
+  },
+  {
+   "app": "Meta Ads",
+   "url": "https://developers.facebook.com/docs/marketing-api/overview",
+   "title": "Marketing API overview | Meta for Developers",
+   "status": 200,
+   "characters": 5597,
+   "sha256": "3d77436fa80372a764c97c799ef3071482c531f3e5f38850e11319f6987cf0bb",
+   "terms_found": [
+    "access token",
+    "async"
+   ]
+  },
+  {
+   "app": "systeme.io",
+   "url": "https://developer.systeme.io/reference/api",
+   "title": "Public API",
+   "status": 200,
+   "characters": 14985,
+   "sha256": "88bde24120148a8bb903bb870831b83b79c78fcd389d9df0b95dee2d5610c83e",
+   "terms_found": [
+    "agent",
+    "api key",
+    "api reference",
+    "endpoint",
+    "llms.txt",
+    "webhook",
+    "x-api-key"
+   ]
+  },
+  {
+   "app": "systeme.io",
+   "url": "https://help.systeme.io/article/2323-how-to-create-a-public-api-key-on-systeme-io",
+   "title": "How to use the systeme.io public API (Application Programming Interface) | systeme.io Help Center",
+   "status": 200,
+   "characters": 9222,
+   "sha256": "8ebbf5db4fe75bce0345d6cd002936250afc966e8b934beba1e9c77daeb774dd",
+   "terms_found": [
+    "api key",
+    "generate api key",
+    "mcp",
+    "model context protocol",
+    "webhook",
+    "webhooks"
+   ]
+  },
+  {
+   "app": "Shopify",
+   "url": "https://shopify.dev/docs/api",
+   "title": "Shopify APIs, libraries, and tools",
+   "status": 200,
+   "characters": 7978,
+   "sha256": "49cb398ba2b1a77e857dda5c58b05137650ddc1a1ace4c081a60633496f2647c",
+   "terms_found": [
+    "agent",
+    "ai toolkit",
+    "api reference",
+    "approval",
+    "cli",
+    "customer account",
+    "graphql",
+    "mcp",
+    "webhook",
+    "webhooks"
+   ]
+  },
+  {
+   "app": "Shopify",
+   "url": "https://shopify.dev/docs/apps/build/ai-toolkit",
+   "title": "Shopify AI Toolkit",
+   "status": 200,
+   "characters": 12038,
+   "sha256": "c717a510a11ebfec4312cf5ca0f83e0c7d483fe59a5e642a83b0e9a1ccdca216",
+   "terms_found": [
+    "agent",
+    "ai toolkit",
+    "api reference",
+    "bulk",
+    "cli",
+    "customer account",
+    "graphql",
+    "mcp",
+    "mcp server",
+    "webhook",
+    "webhooks"
+   ]
+  },
+  {
+   "app": "Amazon Selling Partner",
+   "url": "https://developer-docs.amazon.com/sp-api/",
+   "title": "Selling Partner API",
+   "status": 200,
+   "characters": 6003,
+   "sha256": "a98cc7689820f0c00410d940a437cca6e09a0c0b7a8e8178d677e9167123b9f4",
+   "terms_found": [
+    "agent",
+    "api reference",
+    "developer account",
+    "endpoint",
+    "llms.txt",
+    "sandbox",
+    "sdk"
+   ]
+  },
+  {
+   "app": "Amazon Selling Partner",
+   "url": "https://developer-docs.amazon.com/sp-api/docs/registering-your-application",
+   "title": "Register your Application",
+   "status": 200,
+   "characters": 21788,
+   "sha256": "f43daab2657690b598ac5788b20fa1ddf9e0d428c214f0b1b45aed4aa0cf9abd",
+   "terms_found": [
+    "agent",
+    "api reference",
+    "approval",
+    "batch",
+    "bulk",
+    "developer account",
+    "endpoint",
+    "graphql",
+    "job",
+    "llms.txt",
+    "mcp",
+    "mcp server",
+    "sandbox",
+    "sdk"
+   ]
+  },
+  {
+   "app": "fanbasis",
+   "url": "https://www.fanbasis.com/",
+   "title": "Commas | Where you make money on the internet",
+   "status": 200,
+   "characters": 6582,
+   "sha256": "28b465bbe37d62f457ba3402e0e3c22dcb92c953eaa4b4892edb0475b2e0abdf",
+   "terms_found": [
+    "approval",
+    "mcp"
+   ]
+  },
+  {
+   "app": "Ahrefs",
+   "url": "https://ahrefs.com/api",
+   "title": "Ahrefs for Developers",
+   "status": 200,
+   "characters": 4514,
+   "sha256": "6e5b019dada4302f7fa857000e06a173207df17178d0a68329c82abd3088f05d",
+   "terms_found": [
+    "agent",
+    "api key",
+    "endpoint",
+    "enterprise plan",
+    "llms.txt",
+    "mcp",
+    "mcp server",
+    "oauth 2",
+    "rest api",
+    "sign up"
+   ]
+  },
+  {
+   "app": "Ahrefs",
+   "url": "https://docs.ahrefs.com/",
+   "title": "Ahrefs for Developers",
+   "status": 200,
+   "characters": 4514,
+   "sha256": "6e5b019dada4302f7fa857000e06a173207df17178d0a68329c82abd3088f05d",
+   "terms_found": [
+    "agent",
+    "api key",
+    "endpoint",
+    "enterprise plan",
+    "llms.txt",
+    "mcp",
+    "mcp server",
+    "oauth 2",
+    "rest api",
+    "sign up"
+   ]
+  },
+  {
+   "app": "Firecrawl",
+   "url": "https://docs.firecrawl.dev/",
+   "title": "Introduction | Firecrawl",
+   "status": 200,
+   "characters": 25000,
+   "sha256": "5fe7ec4890a6c1055113893ae41d012012d88671be7437e73d0fa8f95b5255bb",
+   "terms_found": [
+    "agent",
+    "api key",
+    "api reference",
+    "apikey",
+    "async",
+    "bearer",
+    "cli",
+    "endpoint",
+    "job",
+    "llms.txt",
+    "mcp",
+    "mcp server",
+    "sandbox",
+    "sdk",
+    "sign up",
+    "webhook",
+    "webhooks"
+   ]
+  },
+  {
+   "app": "Firecrawl",
+   "url": "https://docs.firecrawl.dev/integrations/mcp",
+   "title": "Firecrawl MCP: Get Started",
+   "status": 200,
+   "characters": 25000,
+   "sha256": "e85f8448796e56dc1b84670e0c5b5321c491dee451439ea38cfb4de63fdeafcd",
+   "terms_found": [
+    "agent",
+    "api key",
+    "api reference",
+    "bearer",
+    "cli",
+    "endpoint",
+    "jwt",
+    "llms.txt",
+    "mcp",
+    "mcp server",
+    "paid plan",
+    "sandbox",
+    "sign up",
+    "webhook",
+    "webhooks"
+   ]
+  },
+  {
+   "app": "Waterfall.io",
+   "url": "https://www.waterfall.io/",
+   "title": "Waterfall.io | One B2B data solution to connect them all",
+   "status": 200,
+   "characters": 8335,
+   "sha256": "4c964286c0115384411c80dbb7d4f4d90a796552a5275ff44f3236bc5ee764f8",
+   "terms_found": [
+    "job",
+    "x-api-key"
+   ]
+  },
+  {
+   "app": "GitHub",
+   "url": "https://docs.github.com/en/rest",
+   "title": "GitHub REST API documentation - GitHub Docs",
+   "status": 200,
+   "characters": 5861,
+   "sha256": "9d660ca367fe3ebc4f3b2a3982197e957b21d850daf6a06009a60b5e14b0eddd",
+   "terms_found": [
+    "access token",
+    "agent",
+    "endpoint",
+    "personal access token",
+    "rest api",
+    "webhook",
+    "webhooks"
+   ]
+  },
+  {
+   "app": "GitHub",
+   "url": "https://github.com/github/github-mcp-server",
+   "title": "GitHub - github/github-mcp-server: GitHub's official MCP Server · GitHub",
+   "status": 200,
+   "characters": 25000,
+   "sha256": "01aa7e94fa7589c52f620afe6d8bb817a9bcf185d839c778e614df38cd2dc3d7",
+   "terms_found": [
+    "access token",
+    "agent",
+    "bearer",
+    "cli",
+    "command line",
+    "mcp",
+    "mcp server",
+    "pat",
+    "personal access token",
+    "sign up"
+   ]
+  },
+  {
+   "app": "Cloudflare",
+   "url": "https://developers.cloudflare.com/api/",
+   "title": "API Reference | Cloudflare API",
+   "status": 200,
+   "characters": 18365,
+   "sha256": "bac6b8b1ab754b22be3f3c999bf768dcd132001e8fd64ad33f2a4f32ccd516b6",
+   "terms_found": [
+    "agent",
+    "api reference",
+    "bulk",
+    "cli",
+    "contact sales",
+    "endpoint",
+    "llms.txt",
+    "mcp",
+    "mcp server",
+    "sandbox"
+   ]
+  },
+  {
+   "app": "Cloudflare",
+   "url": "https://developers.cloudflare.com/agents/model-context-protocol/cloudflare/servers-for-cloudflare/",
+   "title": "Cloudflare's own MCP servers · Cloudflare Agents docs",
+   "status": 200,
+   "characters": 13690,
+   "sha256": "664320855cbf8112f9593be9430fcf73107bed84ce5caf34130cc8e524fb99dc",
+   "terms_found": [
+    "agent",
+    "api reference",
+    "async",
+    "bearer",
+    "cli",
+    "contact sales",
+    "endpoint",
+    "llms.txt",
+    "mcp",
+    "mcp server",
+    "model context protocol",
+    "sandbox",
+    "sdk",
+    "webhook",
+    "webhooks"
+   ]
+  },
+  {
+   "app": "Snowflake",
+   "url": "https://docs.snowflake.com/en/developer-guide/sql-api/index",
+   "title": "Snowflake SQL API | Snowflake Documentation",
+   "status": 200,
+   "characters": 3047,
+   "sha256": "10e830a0335b025975665d188c66927b7984e46e9ae85855c6bda3d4a4536577",
+   "terms_found": [
+    "agent",
+    "api reference",
+    "endpoint",
+    "llms.txt",
+    "rest api"
+   ]
+  },
+  {
+   "app": "Snowflake",
+   "url": "https://docs.snowflake.com/en/user-guide/key-pair-auth",
+   "title": "Key-pair authentication and key-pair rotation | Snowflake Documentation",
+   "status": 200,
+   "characters": 13339,
+   "sha256": "12b7019ef18cee472ef177657338ab4d7b331ef67069114b8269e217710cb88f",
+   "terms_found": [
+    "access token",
+    "agent",
+    "approval",
+    "basic auth",
+    "basic authentication",
+    "cli",
+    "command line",
+    "endpoint",
+    "llms.txt",
+    "private key",
+    "sdk"
+   ]
+  },
+  {
+   "app": "Notion",
+   "url": "https://developers.notion.com/",
+   "title": "Notion API quickstart",
+   "status": 200,
+   "characters": 25000,
+   "sha256": "225aa08b7d3feaf4d85ab492ccc4fc742821982cbdca2288472e6864dbfb7c92",
+   "terms_found": [
+    "access token",
+    "agent",
+    "api reference",
+    "async",
+    "bearer",
+    "cli",
+    "client library",
+    "endpoint",
+    "enterprise plan",
+    "jwt",
+    "llms.txt",
+    "mcp",
+    "pat",
+    "personal access token",
+    "sandbox",
+    "sdk",
+    "webhook"
+   ]
+  },
+  {
+   "app": "Notion",
+   "url": "https://developers.notion.com/docs/authorization",
+   "title": "Notion API authorization",
+   "status": 200,
+   "characters": 25000,
+   "sha256": "b2ecc3a20b5a877a3bfef19eb628bb20601c9eea81e800ddd8b56c30875350c2",
+   "terms_found": [
+    "access token",
+    "agent",
+    "api key",
+    "api reference",
+    "async",
+    "authorization code",
+    "basic auth",
+    "basic authentication",
+    "bearer",
+    "cli",
+    "client credentials",
+    "endpoint",
+    "llms.txt",
+    "mcp",
+    "oauth 2",
+    "pat",
+    "personal access token",
+    "refresh token",
+    "rest api",
+    "sdk"
+   ]
+  },
+  {
+   "app": "Linear",
+   "url": "https://developers.linear.app/docs/graphql/working-with-the-graphql-api",
+   "title": "Linear Developers",
+   "status": 200,
+   "characters": 1500,
+   "sha256": "fa3cce031c80cd6d7059fa8f55b080159c1922a7ca41acc78e8c508de343bf10",
+   "terms_found": [
+    "agent",
+    "api key",
+    "cli",
+    "graphql",
+    "oauth 2",
+    "sdk",
+    "sign up",
+    "webhook",
+    "webhooks"
+   ]
+  },
+  {
+   "app": "Linear",
+   "url": "https://linear.app/docs/mcp",
+   "title": "MCP server – Linear Docs",
+   "status": 200,
+   "characters": 20062,
+   "sha256": "6c3adceda3f0a9805ec91867f5e0ccefe114e280d7fc32b1f823299f8cc1d03c",
+   "terms_found": [
+    "access token",
+    "agent",
+    "api key",
+    "bearer",
+    "cli",
+    "endpoint",
+    "enterprise plan",
+    "mcp",
+    "mcp server",
+    "model context protocol",
+    "oauth 2",
+    "sign up",
+    "webhook",
+    "webhooks"
+   ]
+  },
+  {
+   "app": "Stripe",
+   "url": "https://docs.stripe.com/api",
+   "title": "Stripe API Reference",
+   "status": 200,
+   "characters": 9395,
+   "sha256": "e5c26e6e899880be07506c1c60ed6da254941bec797f191df8d752abc6753449",
+   "terms_found": [
+    "access token",
+    "agent",
+    "api key",
+    "api reference",
+    "basic auth",
+    "bearer",
+    "bulk",
+    "contact sales",
+    "endpoint",
+    "llms.txt",
+    "sandbox",
+    "webhook",
+    "webhooks"
+   ]
+  },
+  {
+   "app": "Stripe",
+   "url": "https://docs.stripe.com/keys",
+   "title": "API keys | Stripe Documentation",
+   "status": 200,
+   "characters": 25000,
+   "sha256": "6e91922f163427dc9358e673741bcb17d00c1998bddca262c88fb3bf6b9f008f",
+   "terms_found": [
+    "access key",
+    "agent",
+    "api key",
+    "approval",
+    "batch",
+    "cli",
+    "command line",
+    "customer account",
+    "endpoint",
+    "job",
+    "model context protocol",
+    "sandbox",
+    "sdk",
+    "webhook",
+    "webhooks"
+   ]
+  },
+  {
+   "app": "Plaid",
+   "url": "https://plaid.com/docs/api/",
+   "title": "API - Overview | Plaid Docs",
+   "status": 200,
+   "characters": 6960,
+   "sha256": "11bf577abbd20a27b07d9cee2f8efd5d7a3bbd6d901c7814f88d8d7fcb261ffe",
+   "terms_found": [
+    "api key",
+    "api reference",
+    "client library",
+    "endpoint",
+    "mcp",
+    "mcp server",
+    "sandbox",
+    "webhook",
+    "webhooks"
+   ]
+  },
+  {
+   "app": "Plaid",
+   "url": "https://plaid.com/docs/link/",
+   "title": "Link - Overview | Plaid Docs",
+   "status": 200,
+   "characters": 8044,
+   "sha256": "03003e090b247668269211c718fe90ce7290046218a12db9e9a536852e0f5ab2",
+   "terms_found": [
+    "access token",
+    "api key",
+    "endpoint",
+    "mcp",
+    "mcp server",
+    "sandbox",
+    "sdk",
+    "webhook"
+   ]
+  },
+  {
+   "app": "Paygent Connect",
+   "url": "https://docs.nmi.com/",
+   "title": "NMI Developer Documentation",
+   "status": 200,
+   "characters": 1003,
+   "sha256": "97c60a23d23a3a853aa8ef4e582260744b6d7607bcb01da6109b434e4b5d758c",
+   "terms_found": [
+    "agent",
+    "api reference",
+    "llms.txt",
+    "partner portal",
+    "sandbox"
+   ]
+  },
+  {
+   "app": "Paygent Connect",
+   "url": "https://www.paygent.co.jp/",
+   "title": "決済代行サービス・EC決済ならペイジェント",
+   "status": 200,
+   "characters": 3141,
+   "sha256": "5a0ba6a80d3c4898106d40d242549104abca407fcea4a81b8a1878ec679da653",
+   "terms_found": [
+    "agent"
+   ]
+  },
+  {
+   "app": "NotebookLM",
+   "url": "https://cloud.google.com/gemini/docs",
+   "title": "Gemini for Google Cloud documentation | Google Cloud Documentation",
+   "status": 200,
+   "characters": 13807,
+   "sha256": "034cc5fba8332a9cdc0ef9f488035058d4d7579c977bf3a67d3b6f569817b9d2",
+   "terms_found": [
+    "agent",
+    "approval",
+    "batch",
+    "cli",
+    "contact sales",
+    "endpoint",
+    "sandbox",
+    "sdk",
+    "sign up"
+   ]
+  },
+  {
+   "app": "NotebookLM",
+   "url": "https://support.google.com/notebooklm/",
+   "title": "Gemini Notebook Help",
+   "status": 200,
+   "characters": 2302,
+   "sha256": "8a4fc2a817ce5e2c70cb776261b8925d04b3df7e6b1bd26cf3120595d986d776",
+   "terms_found": []
+  },
+  {
+   "app": "Otter AI",
+   "url": "https://help.otter.ai/hc/en-us/articles/35287607569687-Otter-MCP-Server",
+   "title": "Otter MCP Server – Otter Help Center",
+   "status": 200,
+   "characters": 11717,
+   "sha256": "1d0ca8f1b063665d1bd7448f378cfa66c9a091f0b2e2bf0b0d81b85fe68c955d",
+   "terms_found": [
+    "agent",
+    "api key",
+    "cli",
+    "command line",
+    "mcp",
+    "mcp server",
+    "model context protocol"
+   ]
+  },
+  {
+   "app": "Otter AI",
+   "url": "https://help.otter.ai/hc/en-us/articles/35634832371735-Workspace-Webhooks",
+   "title": "Workspace Webhooks – Otter Help Center",
+   "status": 200,
+   "characters": 12671,
+   "sha256": "284cf34cd025c00a2f956c76823faf469b0332ea1a26c611a2cf035857c44cba",
+   "terms_found": [
+    "account manager",
+    "agent",
+    "endpoint",
+    "mcp",
+    "mcp server",
+    "webhook",
+    "webhooks"
+   ]
+  },
+  {
+   "app": "Consensus",
+   "url": "https://docs.consensus.app/reference",
+   "title": "",
+   "status": 404,
+   "characters": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "terms_found": []
+  },
+  {
+   "app": "Consensus",
+   "url": "https://docs.consensus.app/docs/mcp",
+   "title": "Get started with Consensus MCP - Consensus",
+   "status": 200,
+   "characters": 25000,
+   "sha256": "808a4f5c32083e2168d41bab37185195a47d3911cb75b4c60353ebf4bc3fcac4",
+   "terms_found": [
+    "agent",
+    "api key",
+    "bearer",
+    "endpoint",
+    "llms.txt",
+    "mcp",
+    "mcp server",
+    "model context protocol",
+    "oauth 2",
+    "paid plan"
+   ]
+  },
+  {
+   "app": "Grain",
+   "url": "https://developers.grain.com/",
+   "title": "Overview — Grain Developers",
+   "status": 200,
+   "characters": 1490,
+   "sha256": "7a0d8d2fce952898ad8fc448ac80b5817a4565a90c649da34663822fcf21e736",
+   "terms_found": [
+    "access token",
+    "api reference",
+    "bearer",
+    "endpoint",
+    "mcp",
+    "pat",
+    "personal access token"
+   ]
+  },
+  {
+   "app": "Grain",
+   "url": "https://grain.com/release-notes",
+   "title": "Release notes",
+   "status": 200,
+   "characters": 25000,
+   "sha256": "722b619fb77087131fa64dfd74e3bb1c5f3eb66ce0ec31cf4c5e2ee2b54f812d",
+   "terms_found": [
+    "access token",
+    "agent",
+    "bulk",
+    "coming soon",
+    "endpoint",
+    "enterprise plan",
+    "mcp",
+    "mcp server",
+    "personal access token",
+    "refresh token",
+    "webhook",
+    "webhooks"
+   ]
+  }
+ ]
+}

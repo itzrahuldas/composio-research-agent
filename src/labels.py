@@ -127,6 +127,8 @@ def to_text(field: str, value: str | list[str]) -> str:
 
 def label_text(field: str, value: str | list[str]) -> str:
     """One comparable string per answer: the scored labels, sorted, or the single label."""
+    if isinstance(value, str) == (field in LIST_FIELDS):
+        raise TypeError(f"{field} has the wrong type: {value!r}")
     if field == "auth_methods":
         value = [label for label in value if label in SCORED_AUTH]
     if field in LIST_FIELDS:

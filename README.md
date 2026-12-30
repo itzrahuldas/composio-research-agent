@@ -1,6 +1,29 @@
 # Composio Research Agent
 
-Take-home assignment for researching 100 requested apps as potential Composio toolkits.
+[![CI](https://github.com/itzrahuldas/composio-research-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/itzrahuldas/composio-research-agent/actions/workflows/ci.yml)
+
+Take-home assignment for researching 100 requested apps as potential Composio toolkits, with a measured test of how well the agent reads vendor documentation.
+
+## Results
+
+Each version read the same vendor pages and was scored on the same 80 checked values (18 apps, five fields).
+
+<!-- results:start -->
+
+| Version | `auth_methods` | `access` | `surface` | `mcp` | `verdict` | All values | Cost | Median time per app |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Always the most common answer | 12/17 | 12/18 | 13/16 | 11/11 | 9/18 | **57/80 (71%)** | free | no model call |
+| Keyword version | 8/17 | 11/18 | 12/16 | 10/11 | 4/18 | **45/80 (56%)** | free | no model call |
+
+Most common errors, with the number of apps:
+
+- Keyword version: `verdict` says `ready_with_gate`, not `ready` (6); `auth_methods` says `key_or_token`, not `key_or_token; oauth2` (5); `access` says `gated`, not `self_serve` (3); `access` says `self_serve`, not `gated` (2).
+
+<!-- results:end -->
+
+The table comes from `python -m evals.evaluate report`. The rules are in [How the Scoring Works](#how-the-scoring-works).
+
+The keyword version does worse than always giving the most common answer. Its weakest field is `verdict`, because it takes any mention of a review or a paid plan as a gate. Language models have not been scored yet.
 
 The deliverable is a single self-contained case study page: [`index.html`](index.html).
 
@@ -20,6 +43,9 @@ Source repo: https://github.com/itzrahuldas/composio-research-agent
 - `data/manual_verification.csv` - human verification sample showing first-pass misses and final repairs.
 - `data/verification_field_audit.csv` - exact field-level misses and repairs with evidence links.
 - `src/research_agent.py` - dependency-light research artifact generator and evidence URL checker.
+- `evals/gold_set.csv` - the 135 checked values with their label, status and reason.
+- `evals/evaluate.py` - runs and scores the versions. `evals/results/` holds every saved answer.
+- `evals/pages.json` - address, size, hash and found search terms of the pages that every version read.
 - `data/toolkit_queue.json` - generated Composio-style priority queue for what to build first.
 - `index.html` - generated two-minute case-study page.
 - `docs/composio_research_agent_summary.pdf` - 5-page submission summary PDF.
@@ -49,6 +75,28 @@ python3 src/agent.py --limit 5 --use-composio
 ```
 
 `OPENAI_MODEL` chooses the model (default `gpt-6-luna`). The model must answer in a fixed JSON shape: the labels in `src/labels.py` plus a few short texts. An answer that is refused, cut off or has another shape is not used. The row then keeps the keyword result and is marked `llm_failed`.
+
+Run the tests and the free accuracy check, as CI does:
+
+```bash
+pip install -r requirements-dev.txt
+ruff check .
+pytest
+python -m evals.evaluate check
+```
+
+The check runs the keyword version again and scores all saved answers. It fails if a score falls below its floor in `evals/floors.json`, or if the table above is out of date. It needs no key and no network.
+
+Score a language model. This costs money, and `--max-usd` is a hard limit:
+
+```bash
+python -m evals.evaluate fetch
+python -m evals.evaluate llm --model gpt-6-luna --max-usd 0.50
+python -m evals.evaluate report
+python -m evals.evaluate accept
+```
+
+`fetch` downloads the pages again, so follow it with `python -m evals.evaluate keyword`; then all versions have read the same text. The page texts stay on your computer because they belong to the vendors. Prices are in `evals/prices.json`.
 
 Optional evidence smoke check:
 

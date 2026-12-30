@@ -1,0 +1,205 @@
+{
+ "name": "Keyword version",
+ "answers": {
+  "Attio": {
+   "auth_methods": [
+    "oauth2",
+    "key_or_token"
+   ],
+   "access": "self_serve",
+   "surface": [
+    "http"
+   ],
+   "mcp": "official",
+   "verdict": "ready"
+  },
+  "Slack": {
+   "auth_methods": [
+    "oauth2",
+    "key_or_token"
+   ],
+   "access": "self_serve",
+   "surface": [
+    "http"
+   ],
+   "mcp": "official",
+   "verdict": "ready_with_gate"
+  },
+  "Google Ads": {
+   "auth_methods": [
+    "oauth2"
+   ],
+   "access": "gated",
+   "surface": [],
+   "mcp": "official",
+   "verdict": "ready_with_gate"
+  },
+  "Meta Ads": {
+   "auth_methods": [
+    "key_or_token"
+   ],
+   "access": "unknown",
+   "surface": [],
+   "mcp": "none",
+   "verdict": "ready"
+  },
+  "Shopify": {
+   "auth_methods": [],
+   "access": "gated",
+   "surface": [
+    "http",
+    "graphql"
+   ],
+   "mcp": "official",
+   "verdict": "outreach"
+  },
+  "Amazon Selling Partner": {
+   "auth_methods": [],
+   "access": "self_serve",
+   "surface": [
+    "http",
+    "graphql"
+   ],
+   "mcp": "official",
+   "verdict": "ready_with_gate"
+  },
+  "Ahrefs": {
+   "auth_methods": [
+    "oauth2",
+    "key_or_token"
+   ],
+   "access": "self_serve",
+   "surface": [
+    "http"
+   ],
+   "mcp": "official",
+   "verdict": "ready_with_gate"
+  },
+  "Firecrawl": {
+   "auth_methods": [
+    "key_or_token"
+   ],
+   "access": "self_serve",
+   "surface": [
+    "http"
+   ],
+   "mcp": "official",
+   "verdict": "ready_with_gate"
+  },
+  "GitHub": {
+   "auth_methods": [
+    "key_or_token"
+   ],
+   "access": "self_serve",
+   "surface": [
+    "http"
+   ],
+   "mcp": "official",
+   "verdict": "ready"
+  },
+  "Cloudflare": {
+   "auth_methods": [
+    "key_or_token"
+   ],
+   "access": "self_serve",
+   "surface": [
+    "http"
+   ],
+   "mcp": "official",
+   "verdict": "ready_with_gate"
+  },
+  "Snowflake": {
+   "auth_methods": [
+    "key_or_token"
+   ],
+   "access": "gated",
+   "surface": [
+    "http"
+   ],
+   "mcp": "none",
+   "verdict": "ready_with_gate"
+  },
+  "Notion": {
+   "auth_methods": [
+    "oauth2",
+    "key_or_token"
+   ],
+   "access": "self_serve",
+   "surface": [
+    "http"
+   ],
+   "mcp": "official",
+   "verdict": "ready_with_gate"
+  },
+  "Linear": {
+   "auth_methods": [
+    "oauth2",
+    "key_or_token"
+   ],
+   "access": "self_serve",
+   "surface": [
+    "http",
+    "graphql"
+   ],
+   "mcp": "official",
+   "verdict": "ready_with_gate"
+  },
+  "Stripe": {
+   "auth_methods": [
+    "key_or_token"
+   ],
+   "access": "self_serve",
+   "surface": [
+    "http"
+   ],
+   "mcp": "official",
+   "verdict": "ready_with_gate"
+  },
+  "Plaid": {
+   "auth_methods": [
+    "key_or_token"
+   ],
+   "access": "self_serve",
+   "surface": [
+    "http"
+   ],
+   "mcp": "official",
+   "verdict": "ready"
+  },
+  "Otter AI": {
+   "auth_methods": [
+    "key_or_token"
+   ],
+   "access": "gated",
+   "surface": [
+    "http"
+   ],
+   "mcp": "official",
+   "verdict": "outreach"
+  },
+  "Consensus": {
+   "auth_methods": [
+    "oauth2",
+    "key_or_token"
+   ],
+   "access": "gated",
+   "surface": [
+    "http"
+   ],
+   "mcp": "official",
+   "verdict": "outreach"
+  },
+  "Grain": {
+   "auth_methods": [
+    "oauth2",
+    "key_or_token"
+   ],
+   "access": "no_public_access",
+   "surface": [
+    "http"
+   ],
+   "mcp": "official",
+   "verdict": "not_buildable"
+  }
+ }
+}
