@@ -1,7 +1,5 @@
 # Optional but recommended for the live research agent.
 # The agent has stdlib fallbacks, but these make the "AI + tool" path real.
-openai
+openai>=1.55.3
 composio
-httpx
-beautifulsoup4
 python-dotenv

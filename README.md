@@ -15,6 +15,7 @@ Source repo: https://github.com/itzrahuldas/composio-research-agent
 - `data/apps_research.csv` - final 100-app research matrix with category, auth, access gate, API surface, MCP signal, buildability verdict, confidence and evidence URLs.
 - `data/app_seeds.csv` - the 100-app seed list used by the live research agent.
 - `src/agent.py` - actual web research agent: search/fetch/extract/critic loop with optional OpenAI and Composio hooks.
+- `src/labels.py` - the fixed labels that the LLM step answers with and that the evaluation scores.
 - `data/agent_runs/sample_5.json` - real first-pass agent output for a 5-app sample.
 - `data/manual_verification.csv` - human verification sample showing first-pass misses and final repairs.
 - `data/verification_field_audit.csv` - exact field-level misses and repairs with evidence links.
@@ -39,12 +40,15 @@ python3 src/agent.py --limit 5 --max-pages 3 \
 
 > **Note on Scale**: The live agent is typically validated on 5-20 app samples to avoid duckduckgo rate limits and aggressive scraper blocking. The full 100-row matrix combines agent first-pass extraction with human-verified repairs (documented in `verification_field_audit.csv`).
 
-Optional AI/tool path:
+Optional AI/tool path. Copy `.env.example` to `.env` and put your keys there; git ignores that file.
 
 ```bash
-OPENAI_API_KEY=... python3 src/agent.py --limit 5 --use-llm
-COMPOSIO_API_KEY=... python3 src/agent.py --limit 5 --use-composio
+pip install -r requirements.txt
+python3 src/agent.py --limit 5 --use-llm
+python3 src/agent.py --limit 5 --use-composio
 ```
+
+`OPENAI_MODEL` chooses the model (default `gpt-6-luna`). The model must answer in a fixed JSON shape: the labels in `src/labels.py` plus a few short texts. An answer that is refused, cut off or has another shape is not used. The row then keeps the keyword result and is marked `llm_failed`.
 
 Optional evidence smoke check:
 
