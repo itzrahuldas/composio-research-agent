@@ -548,7 +548,6 @@ def build_html(apps: list[dict[str, str]], audit: list[dict[str, str]], field_au
     verdict_counts: Counter[str] = stats["verdict_counts"]  # type: ignore[assignment]
     access_counts: Counter[str] = stats["access_counts"]  # type: ignore[assignment]
     auth_counts: Counter[str] = stats["auth_counts"]  # type: ignore[assignment]
-    top_auth = auth_counts.most_common(4)
     p0_count = sum(1 for row in apps if priority(row) == "P0 easy win")
     gated_count = verdict_counts["Outreach needed"] + verdict_counts["No public build path"] + verdict_counts["Needs investigation"]
     ready_total = verdict_counts["Ready today"] + verdict_counts["Ready after gate"]

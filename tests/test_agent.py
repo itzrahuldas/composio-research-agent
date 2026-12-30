@@ -5,7 +5,7 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from src.agent import find_terms, classify_verdict, critic_pass, ResearchResult, AppSeed, PageHit
+from src.agent import find_terms, critic_pass, ResearchResult  # noqa: E402
 
 class TestAgentHeuristics(unittest.TestCase):
     def test_find_terms(self):
