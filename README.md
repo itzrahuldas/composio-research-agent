@@ -35,7 +35,8 @@ Source repo: https://github.com/itzrahuldas/composio-research-agent
 
 ## What This Repo Contains
 
-- `data/apps_research.csv` - final 100-app research matrix with category, auth, access gate, API surface, MCP signal, buildability verdict, confidence and evidence URLs.
+- `data/apps_research.csv` - final 100-app research matrix with category, auth, access gate, API surface, MCP server, buildability verdict, confidence and evidence URLs.
+- `data/corrections.csv` - every value of the matrix that was corrected, with the July value, the new value, the date and the vendor page.
 - `data/app_seeds.csv` - the 100-app seed list used by the live research agent.
 - `src/agent.py` - actual web research agent: search/fetch/extract/critic loop with optional OpenAI and Composio hooks.
 - `src/labels.py` - the fixed labels that the LLM step answers with and that the evaluation scores.
@@ -48,7 +49,7 @@ Source repo: https://github.com/itzrahuldas/composio-research-agent
 - `evals/pages.json` - address, size, hash and found search terms of the pages that every version read.
 - `data/toolkit_queue.json` - generated Composio-style priority queue for what to build first.
 - `index.html` - generated two-minute case-study page.
-- `docs/composio_research_agent_summary.pdf` - 5-page submission summary PDF.
+- `docs/composio_research_agent_summary.pdf` - 5-page submission summary PDF from July 2026. It keeps the July numbers.
 
 ## Run It
 
@@ -121,11 +122,11 @@ The workflow is a loop:
 
 ## Key Findings
 
-- 66 apps are ready to build today with self-serve docs/credentials.
-- 20 more are buildable after normal review, plan, admin or compliance gates.
-- The hardest blockers cluster in ads/social review, finance/compliance, enterprise commerce and apps with no public API docs.
+- 72 apps are ready to build today with self-serve docs/credentials.
+- 19 more are buildable after normal review, plan, admin or compliance gates.
+- The hardest blockers cluster in ads/social review, finance/compliance, enterprise commerce and private data products.
 - OAuth2 dominates multi-user SaaS, while API keys/bearer tokens dominate data, scraping, email and internal-platform APIs.
-- Official MCP/agent-ready surfaces now exist for several high-value targets, including Shopify, GitHub, Vercel, Cloudflare, Supabase, Linear, Otter and Consensus.
+- 90 apps have an official MCP server. In July 2026 the matrix counted 19.
 - The HTML now includes generated charts for verdict distribution, auth method frequency, blocker families and category-by-verdict buildability.
 
 ## Verification Result
@@ -138,7 +139,17 @@ Manual verification sampled 27 apps and 135 field checks across all 10 categorie
 
 The two totals are the column sums of `data/manual_verification.csv`; `python src/research_agent.py --build` puts them on the page.
 
-On 30 December 2026 the values of the 19 fully supported apps were partly checked again: every `mcp` value and every gated `access` value on the vendors' pages, the other fields by searching the evidence pages for signs of a conflict. In 13 cases the vendor now says something that changes the label, eight of them in the `mcp` field. They are marked `contradicted` in `evals/gold_set.csv`, each with a link. Other values may be out of date too. The matrix and the case-study page still show the July values.
+On 30 December 2026 the values of the 19 fully supported apps were partly checked again: every `mcp` value and every gated `access` value on the vendors' pages, the other fields by searching the evidence pages for signs of a conflict. In 13 cases the vendor now says something that changes the label, eight of them in the `mcp` field. They are marked `contradicted` in `evals/gold_set.csv`, each with a link. Other values may be out of date too.
+
+### Corrections in December 2026
+
+The matrix and the case-study page now show the corrected values. `data/corrections.csv` logs 135 corrections in 83 apps, each with the July value and the vendor page that shows the new one.
+
+- The `mcp` value was checked on the vendors' own pages for every app except Paygent Connect, for which no page about this exact product was found. A server counts as official if the vendor offers it for the product itself, betas and limited plans included. A server that only searches the docs, or that the vendor itself calls not yet available, does not count. LinkedIn's own MCP page needs a sign-in, so that value rests on the link on its developer home page and on a public launch post.
+- The other fields were corrected only where that check or the evaluation showed a wrong value. More of them may be out of date.
+- Nothing was tried out with a real account. The new values rest on what the vendors write.
+
+The gold set keeps the July texts in `matrix_value`, and no label or score changed. The counts 90/135 and 126/135 above are also from July.
 
 ## How the Scoring Works
 
@@ -174,4 +185,4 @@ The rules were set before the first run. After the keyword run, a review took th
 
 ## Notes on Honesty
 
-Rows like Pumble, FanBasis, Waterfall.io, Paygent Connect, PitchBook and NotebookLM are intentionally not forced into "ready" status. If public docs or self-serve credentials were not verified, the blocker is the finding.
+Rows like Waterfall.io, Paygent Connect and PitchBook are intentionally not forced into "ready" status. If public docs or self-serve credentials were not verified, the blocker is the finding.

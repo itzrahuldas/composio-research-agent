@@ -315,13 +315,13 @@
     "id": 25,
     "app": "Pumble",
     "category": "Communications and Messaging",
-    "priority": "P3 outreach / park",
-    "verdict": "Not buildable yet",
-    "auth_methods": "Unknown / no verified public API auth",
-    "main_blocker": "Public API docs/auth could not be verified; needs vendor confirmation.",
+    "priority": "P1 build after credential check",
+    "verdict": "Ready",
+    "auth_methods": "API key",
+    "main_blocker": "The API add-on must be installed in each workspace.",
     "evidence": [
-      "https://pumble.com/help/",
-      "https://pumble.com/integrations/"
+      "https://pumble.com/help/integrations/automation-workflow-integrations/api-keys-integration/",
+      "https://pumble.com/help/"
     ]
   },
   {
@@ -395,8 +395,8 @@
     "category": "Marketing, Ads, Email and Social",
     "priority": "P1 build after credential check",
     "verdict": "Ready with review",
-    "auth_methods": "OAuth2; developer token",
-    "main_blocker": "Developer token approval and Ads account compliance.",
+    "auth_methods": "OAuth2, tied to a Google Cloud project",
+    "main_blocker": "Access-level review and Ads account compliance.",
     "evidence": [
       "https://developers.google.com/google-ads/api/docs/start",
       "https://developers.google.com/google-ads/api/docs/access-levels"
@@ -629,8 +629,8 @@
     "category": "Ecommerce",
     "priority": "P3 outreach / park",
     "verdict": "Outreach/review needed",
-    "auth_methods": "Login with Amazon OAuth2; AWS SigV4 IAM",
-    "main_blocker": "Developer profile approval, AWS signing, restricted data tokens and compliance.",
+    "auth_methods": "Login with Amazon OAuth2",
+    "main_blocker": "Developer profile approval, restricted data tokens and compliance.",
     "evidence": [
       "https://developer-docs.amazon.com/sp-api/",
       "https://developer-docs.amazon.com/sp-api/docs/registering-your-application"
@@ -640,11 +640,12 @@
     "id": 50,
     "app": "fanbasis",
     "category": "Ecommerce",
-    "priority": "P3 outreach / park",
-    "verdict": "Not buildable yet",
-    "auth_methods": "Unknown / no verified public API auth",
-    "main_blocker": "Vendor confirmation or partner documentation needed.",
+    "priority": "P1 build after credential check",
+    "verdict": "Ready",
+    "auth_methods": "API key",
+    "main_blocker": "Account verification before live payments, and write actions that move money.",
     "evidence": [
+      "https://apidocs.fan/",
       "https://www.fanbasis.com/"
     ]
   },
@@ -757,9 +758,10 @@
     "category": "Data, SEO and Scraping",
     "priority": "P3 outreach / park",
     "verdict": "Outreach needed",
-    "auth_methods": "Unknown / partner-issued credentials likely",
-    "main_blocker": "Public docs/auth not discoverable; likely vendor partnership needed.",
+    "auth_methods": "API key",
+    "main_blocker": "Customer access and pricing are given out on request.",
     "evidence": [
+      "https://docs.waterfall.io/",
       "https://www.waterfall.io/"
     ]
   },
@@ -1092,12 +1094,13 @@
     "id": 85,
     "app": "iPayX",
     "category": "Finance and Fintech",
-    "priority": "P2 investigate",
-    "verdict": "Investigate further",
-    "auth_methods": "API key / bearer token likely",
-    "main_blocker": "Docs are public but auth/access details need account validation.",
+    "priority": "P1 build after credential check",
+    "verdict": "Ready",
+    "auth_methods": "API key / bearer token",
+    "main_blocker": "Very narrow surface: it audits rates and moves no funds.",
     "evidence": [
-      "https://www.ipayx.ai/docs"
+      "https://www.ipayx.ai/docs/api",
+      "https://www.ipayx.ai/llms.txt"
     ]
   },
   {
@@ -1169,12 +1172,12 @@
     "id": 91,
     "app": "NotebookLM",
     "category": "AI, Research and Media-native",
-    "priority": "P3 outreach / park",
-    "verdict": "Not buildable directly",
-    "auth_methods": "No public NotebookLM API; Gemini APIs use API key/OAuth separately",
-    "main_blocker": "Product lacks public API; use Gemini Enterprise/Workspace APIs as adjacent path.",
+    "priority": "P1 build after credential check",
+    "verdict": "Ready",
+    "auth_methods": "Google OAuth2",
+    "main_blocker": "Pre-release API with request limits, for personal Google accounts only so far.",
     "evidence": [
-      "https://cloud.google.com/gemini/docs",
+      "https://developers.google.com/notebook/docs",
       "https://support.google.com/notebooklm/"
     ]
   },
@@ -1247,13 +1250,13 @@
     "id": 97,
     "app": "higgsfield",
     "category": "AI, Research and Media-native",
-    "priority": "P2 investigate",
-    "verdict": "Investigate further",
-    "auth_methods": "CLI login/session; API auth not clearly public",
-    "main_blocker": "Need vendor docs for API auth, quotas and allowed automation.",
+    "priority": "P1 build after credential check",
+    "verdict": "Ready",
+    "auth_methods": "API key ID and secret",
+    "main_blocker": "Each generation is paid from the account balance.",
     "evidence": [
-      "https://higgsfield.ai/cli",
-      "https://higgsfield.ai/"
+      "https://docs.higgsfield.ai/docs",
+      "https://higgsfield.ai/cli"
     ]
   },
   {
@@ -1286,10 +1289,10 @@
     "id": 100,
     "app": "Grain",
     "category": "AI, Research and Media-native",
-    "priority": "P1 build after credential check",
-    "verdict": "Ready with plan",
-    "auth_methods": "Workspace access token; OAuth2",
-    "main_blocker": "Business-plan gate and meeting-data privacy.",
+    "priority": "P0 easy win",
+    "verdict": "Ready",
+    "auth_methods": "Personal access token; workspace access token; OAuth2",
+    "main_blocker": "A personal token only reaches what its user can see; meeting-data privacy.",
     "evidence": [
       "https://developers.grain.com/",
       "https://grain.com/release-notes"

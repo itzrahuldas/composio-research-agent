@@ -44,11 +44,6 @@ def test_counts_in_the_readme():
     }
 
 
-def test_matrix_text_is_unchanged():
-    changed = [row["app"] for row in GOLD if row["matrix_value"] != MATRIX[row["app"]][row["field"]]]
-    assert not changed
-
-
 def test_apps_with_unsupported_values_are_left_out_completely():
     unclear = {row["app"] for row in MANUAL if row["final_supported"] != row["fields_checked"]}
     assert {row["app"] for row in GOLD if row["status"] == "pending"} == unclear

@@ -29,6 +29,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA_PATH = ROOT / "data" / "apps_research.csv"
 AUDIT_PATH = ROOT / "data" / "manual_verification.csv"
 FIELD_AUDIT_PATH = ROOT / "data" / "verification_field_audit.csv"
+CORRECTIONS_PATH = ROOT / "data" / "corrections.csv"
 HTML_PATH = ROOT / "index.html"
 QUEUE_PATH = ROOT / "data" / "toolkit_queue.json"
 EVIDENCE_STATUS_PATH = ROOT / "data" / "evidence_status.json"
@@ -195,6 +196,14 @@ def is_official_mcp(row: dict[str, str]) -> bool:
     return "official" in text and "no official" not in text
 
 
+def july_matrix(apps: list[dict[str, str]], corrections: list[dict[str, str]]) -> list[dict[str, str]]:
+    """The matrix as it was in July 2026, before the logged corrections."""
+    july = {row["app"]: dict(row) for row in apps}
+    for row in corrections:
+        july[row["app"]][row["field"]] = row["july_value"]
+    return list(july.values())
+
+
 def priority(row: dict[str, str]) -> str:
     bucket = verdict_bucket(row)
     confidence = row["confidence"].lower()
@@ -302,6 +311,17 @@ def evidence_links(row: dict[str, str]) -> str:
     for index, url in enumerate(split_evidence(row), start=1):
         links.append(f'<a href="{esc(url)}" target="_blank" rel="noopener">proof {index}</a>')
     return " ".join(links)
+
+
+def correction_links(app: str, corrections: list[dict[str, str]]) -> str:
+    rows = [row for row in corrections if row["app"] == app]
+    if not rows:
+        return ""
+    links = " ".join(
+        f'<a href="{esc(url)}" target="_blank" rel="noopener">source {index}</a>'
+        for index, url in enumerate(dict.fromkeys(row["source"] for row in rows), start=1)
+    )
+    return f"<span>Corrected {esc(rows[0]['checked_on'])}: {links}</span>"
 
 
 VERDICT_ORDER = ["Ready today", "Ready after gate", "Outreach needed", "No public build path", "Needs investigation"]
@@ -461,7 +481,7 @@ def build_deep_patterns(apps: list[dict[str, str]], stats: dict[str, object]) ->
         ),
         (
             "MCP is a strategic wedge",
-            f"{len(official_mcp)} apps already show official MCP or agent-native signals. That suggests Composio can prioritize wrappers around existing MCP surfaces before inventing new ones."
+            f"{len(official_mcp)} of {len(apps)} apps have an official MCP server. That suggests Composio can prioritize wrappers around existing MCP surfaces before inventing new ones."
         ),
     ]
     return "\n".join(
@@ -478,12 +498,11 @@ def build_category_matrix(stats: dict[str, object]) -> str:
     return "\n".join(rows)
 
 
-def build_app_rows(apps: list[dict[str, str]]) -> str:
+def build_app_rows(apps: list[dict[str, str]], corrections: list[dict[str, str]]) -> str:
     rows = []
     for row in apps:
         bucket = verdict_bucket(row)
         confidence = row["confidence"].lower()
-        mcp_badge = "Official MCP" if is_official_mcp(row) else ("MCP/agent path" if "mcp" in row["mcp"].lower() and "no official" not in row["mcp"].lower() else "No official MCP")
         rows.append(
             f"""
             <tr data-category="{esc(row['category'])}" data-verdict="{esc(bucket)}" data-search="{esc((row['app'] + ' ' + row['category'] + ' ' + row['auth_methods'] + ' ' + row['verdict']).lower())}">
@@ -492,9 +511,9 @@ def build_app_rows(apps: list[dict[str, str]]) -> str:
               <td>{esc(row['category'])}</td>
               <td>{esc(row['auth_methods'])}</td>
               <td>{esc(access_bucket(row))}<span>{esc(row['access'])}</span></td>
-              <td>{esc(row['surface'])}<span class="muted">{esc(mcp_badge)}</span></td>
+              <td>{esc(row['surface'])}<span class="muted">{esc(row['mcp'])}</span></td>
               <td><b class="badge {slug(bucket)}">{esc(bucket)}</b><span>{esc(row['blocker'])}</span></td>
-              <td><b class="confidence {confidence}">{esc(row['confidence'])}</b>{evidence_links(row)}</td>
+              <td><b class="confidence {confidence}">{esc(row['confidence'])}</b>{evidence_links(row)}{correction_links(row['app'], corrections)}</td>
             </tr>
             """
         )
@@ -539,11 +558,27 @@ def build_field_audit_rows(field_audit: list[dict[str, str]]) -> str:
     return "\n".join(rows)
 
 
+def build_correction_rows(corrections: list[dict[str, str]]) -> str:
+    return "\n".join(
+        f"""
+            <tr>
+              <td><strong>{esc(row['app'])}</strong><span>{esc(row['field'])}</span></td>
+              <td>{esc(row['july_value'])}</td>
+              <td>{esc(row['new_value'])}</td>
+              <td><a href="{esc(row['source'])}" target="_blank" rel="noopener">source</a></td>
+            </tr>
+            """
+        for row in corrections
+    )
+
+
 def pct(count: int, total: int) -> str:
     return f"{round(count / total * 100)}%"
 
 
-def build_html(apps: list[dict[str, str]], audit: list[dict[str, str]], field_audit: list[dict[str, str]], stats: dict[str, object]) -> None:
+def build_html(apps: list[dict[str, str]], audit: list[dict[str, str]], field_audit: list[dict[str, str]], corrections: list[dict[str, str]], stats: dict[str, object]) -> None:
+    july_mcp_count = sum(is_official_mcp(row) for row in july_matrix(apps, corrections))
+    corrected_apps = len({row["app"] for row in corrections})
     total = int(stats["total"])
     verdict_counts: Counter[str] = stats["verdict_counts"]  # type: ignore[assignment]
     access_counts: Counter[str] = stats["access_counts"]  # type: ignore[assignment]
@@ -901,13 +936,13 @@ def build_html(apps: list[dict[str, str]], audit: list[dict[str, str]], field_au
       <div class="kpi"><b>{total}</b><span>apps researched across 10 categories</span></div>
       <div class="kpi"><b>{ready_total}</b><span>{pct(ready_total, total)} are buildable now or after ordinary account/review gates</span></div>
       <div class="kpi"><b>{p0_count}</b><span>P0 easy wins: high-confidence, self-serve, agent-callable APIs</span></div>
-      <div class="kpi"><b>{gated_count}</b><span>{pct(gated_count, total)} need outreach, paid access, or had no public API path</span></div>
+      <div class="kpi"><b>{gated_count}</b><span>{pct(gated_count, total)} need vendor approval, outreach or a paid contract first</span></div>
     </div>
     <div class="grid insights">
       <div class="insight"><h3>OAuth2 is the default for delegated SaaS.</h3><p>{auth_counts['OAuth2']} apps support OAuth/OAuth2. It dominates CRM, support, productivity, commerce marketplaces, ads and accounting.</p></div>
       <div class="insight"><h3>API keys are faster for private tools.</h3><p>{auth_counts['API key / bearer token']} apps expose API-key or bearer-token paths, especially scraping, email, observability, fintech and internal-platform APIs.</p></div>
       <div class="insight"><h3>Review gates cluster by industry.</h3><p>Ads/social, fintech, enterprise commerce and data vendors concentrate approval, business verification, compliance, paid-plan and partner gates.</p></div>
-      <div class="insight"><h3>Agent failures are product signal.</h3><p>Pumble, FanBasis, Waterfall.io, Paygent Connect, PitchBook and NotebookLM stayed blocked/low-confidence because public docs or direct API paths were not proven.</p></div>
+      <div class="insight"><h3>Answers like these go out of date.</h3><p>In July 2026 the matrix counted {july_mcp_count} official MCP servers. A check in December found {stats['official_mcp_count']}. It also found API docs for Pumble, FanBasis, Waterfall.io and NotebookLM, which July had marked as missing.</p></div>
     </div>
   </header>
 
@@ -934,7 +969,7 @@ def build_html(apps: list[dict[str, str]], audit: list[dict[str, str]], field_au
         <span class="pill">Self-serve + review/admin: {access_counts['Self-serve + review/admin gate']}</span>
         <span class="pill">Review/paid/admin only: {access_counts['Review, paid or admin gate']}</span>
         <span class="pill">Gated or unknown: {access_counts['Gated / unknown']}</span>
-        <span class="pill">Official MCP/agent path found: {stats['official_mcp_count']}</span>
+        <span class="pill">Official MCP server: {stats['official_mcp_count']}</span>
         <span class="pill">High-confidence rows: {stats['high_confidence_count']}</span>
       </div>
       <div class="table-wrap" style="max-height: 420px;">
@@ -977,7 +1012,7 @@ def build_html(apps: list[dict[str, str]], audit: list[dict[str, str]], field_au
 
     <section>
       <h2>Verification</h2>
-      <p>Manual sample: {stats['audit_sample']} apps, {stats['audit_checked_total']} field checks across all {audit_categories} categories. The sample is stratified with at least two apps per category, then risk-weighted toward apps where agents hallucinate: hidden APIs, ads review, fintech compliance, MCP claims and enterprise access gates.</p>
+      <p>These counts are from July 2026, before the corrections below. Manual sample: {stats['audit_sample']} apps, {stats['audit_checked_total']} field checks across all {audit_categories} categories. The sample is stratified with at least two apps per category, then risk-weighted toward apps where agents hallucinate: hidden APIs, ads review, fintech compliance, MCP claims and enterprise access gates.</p>
       <p>First pass supported {stats['audit_first_total']}/{stats['audit_checked_total']} fields ({stats['audit_first_pct']}%). After critique + repair, supported fields rose to {stats['audit_final_total']}/{stats['audit_checked_total']} ({stats['audit_final_pct']}%). Remaining uncertainty is labeled Low/Medium instead of hidden.</p>
       <div class="table-wrap" style="max-height: 520px;">
         <table>
@@ -994,6 +1029,19 @@ def build_html(apps: list[dict[str, str]], audit: list[dict[str, str]], field_au
             <tr><th>App / field</th><th>First-pass issue</th><th>Final repair</th><th>Evidence</th></tr>
           </thead>
           <tbody>{build_field_audit_rows(field_audit)}</tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>Corrections</h2>
+      <p>On 30 December 2026 the MCP value of every app was checked on the vendors' own pages, except Paygent Connect, for which no page about this exact product was found. The other fields were corrected only where that check or the evaluation showed a wrong value, so more of them may be out of date. Result: {len(corrections)} corrections in {corrected_apps} apps. An MCP server counts as official if the vendor offers it for the product itself, betas and limited plans included. A server that only searches the docs, or that the vendor itself calls not yet available, does not count.</p>
+      <div class="table-wrap" style="max-height: 420px;">
+        <table>
+          <thead>
+            <tr><th>App / field</th><th>July 2026</th><th>Now</th><th>Evidence</th></tr>
+          </thead>
+          <tbody>{build_correction_rows(corrections)}</tbody>
         </table>
       </div>
     </section>
@@ -1020,13 +1068,13 @@ def build_html(apps: list[dict[str, str]], audit: list[dict[str, str]], field_au
               <th>Confidence + evidence</th>
             </tr>
           </thead>
-          <tbody>{build_app_rows(apps)}</tbody>
+          <tbody>{build_app_rows(apps, corrections)}</tbody>
         </table>
       </div>
     </section>
 
     <footer>
-      Built from <code>data/apps_research.csv</code> and <code>data/manual_verification.csv</code>. Last generated {date.today().isoformat()}. The table intentionally includes failed/gated apps because those are product-ops findings, not mistakes.
+      Built from <code>data/apps_research.csv</code>, <code>data/corrections.csv</code> and <code>data/manual_verification.csv</code>. Last generated {date.today().isoformat()}. The table intentionally includes failed/gated apps because those are product-ops findings, not mistakes.
     </footer>
   </main>
 
@@ -1078,6 +1126,7 @@ def main(argv: list[str] | None = None) -> int:
     apps = read_pipe_csv(DATA_PATH)
     audit = read_pipe_csv(AUDIT_PATH)
     field_audit = read_pipe_csv(FIELD_AUDIT_PATH)
+    corrections = read_pipe_csv(CORRECTIONS_PATH)
 
     if len(apps) != 100:
         print(f"Expected 100 apps; found {len(apps)}", file=sys.stderr)
@@ -1087,7 +1136,7 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.build or not args.check_links:
         write_toolkit_queue(apps)
-        build_html(apps, audit, field_audit, stats)
+        build_html(apps, audit, field_audit, corrections, stats)
         print(f"Generated {HTML_PATH.relative_to(ROOT)}")
         print(f"Generated {QUEUE_PATH.relative_to(ROOT)}")
         print(

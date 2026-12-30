@@ -1,0 +1,136 @@
+app|field|july_value|new_value|checked_on|source
+Salesforce|mcp|No official product MCP found; community Salesforce MCP wrappers exist.|Official Salesforce-hosted MCP servers.|2026-12-30|https://developer.salesforce.com/blogs/2026/04/salesforce-hosted-mcp-servers-are-now-generally-available
+HubSpot|mcp|No official MCP found.|Official HubSpot MCP server.|2026-12-30|https://developers.hubspot.com/mcp
+Pipedrive|mcp|No official MCP found.|Official Pipedrive MCP server.|2026-12-30|https://www.pipedrive.com/en/features/mcp-server
+Attio|mcp|No official MCP found.|Official Attio MCP server.|2026-12-30|https://docs.attio.com/mcp/overview
+Twenty|mcp|No official MCP found.|Official MCP server built into Twenty.|2026-12-30|https://docs.twenty.com/developers/extend/mcp
+Podio|mcp|No official MCP found.|Official Podio MCP server in public beta.|2026-12-30|https://www.progress.com/podio/documentation/using-podio/podio-mcp-server
+Zoho CRM|mcp|No official MCP found.|Official Zoho CRM MCP servers.|2026-12-30|https://www.zoho.com/crm/developer/docs/mcp/overview.html
+Close|mcp|No official MCP found.|Official Close MCP server.|2026-12-30|https://help.close.com/docs/mcp-server
+Copper|mcp|No official MCP found.|No official MCP confirmed live; Copper announced a beta for November 2026 and still shows a waiting list.|2026-12-30|https://www.copper.com/mcp
+DealCloud|mcp|No official MCP found.|Official DealCloud MCP server; needs a Celeste license.|2026-12-30|https://api.docs.dealcloud.com/mcp/getting-started
+Zendesk|mcp|No official MCP found.|Official Zendesk MCP server in an early access program.|2026-12-30|https://support.zendesk.com/hc/en-us/articles/11398710406554-Understanding-Zendesk-Bridge-and-allowing-external-AI-agents-to-perform-actions-in-Zendesk-EAP
+Intercom|mcp|No official MCP found.|Official Intercom MCP server for US and EU workspaces.|2026-12-30|https://developers.intercom.com/docs/guides/mcp
+Freshdesk|mcp|No official MCP found.|Official Freshdesk MCP server.|2026-12-30|https://support.freshdesk.com/support/solutions/articles/50000012670
+Front|mcp|No official MCP found.|Official Front MCP server.|2026-12-30|https://dev.frontapp.com/docs/mcp-server
+Pylon|mcp|No official MCP found.|Official Pylon MCP server.|2026-12-30|https://docs.usepylon.com/pylon-docs/integrations/pylon-mcp
+LiveAgent|mcp|No official MCP found.|Official LiveAgent MCP server on Business and Enterprise plans.|2026-12-30|https://support.liveagent.com/647358-MCP-Integration-for-Agents
+Plain|mcp|No official MCP found.|Official Plain MCP server.|2026-12-30|https://www.plain.com/docs/getting-started.md
+Help Scout|mcp|No official MCP found.|Official Help Scout MCP server; read-only for now.|2026-12-30|https://docs.helpscout.com/article/1779-connect-your-ai-agent-with-help-scout-to-search-conversations-and-pull-reports
+Gorgias|mcp|No official MCP found.|Official Gorgias MCP server in open beta.|2026-12-30|https://updates.gorgias.com/publications/gorgias-mcp-is-now-in-open-beta
+Gladly|mcp|No official MCP found.|Official Gladly MCP server for Claude; Gladly enables it per organization.|2026-12-30|https://help.gladly.com/docs/set-up-the-gladly-mcp-for-claude
+Slack|mcp|Official and community MCP servers exist in the ecosystem; not core Slack-hosted product docs.|Official Slack MCP server.|2026-12-30|https://docs.slack.dev/ai/slack-mcp-server/
+Twilio|mcp|No official Twilio-wide MCP found.|Official Twilio MCP server for the API from Twilio Labs; a hosted one only searches the docs.|2026-12-30|https://github.com/twilio-labs/mcp
+Zoho Cliq|mcp|No official MCP found.|Official Zoho MCP covers Cliq.|2026-12-30|https://www.zoho.com/mcp/
+Lark (Larksuite)|mcp|No official MCP found.|Official Lark OpenAPI MCP server in beta.|2026-12-30|https://github.com/larksuite/lark-openapi-mcp
+Pumble|auth_methods|Unknown / no verified public API auth|API key|2026-12-30|https://pumble.com/help/integrations/automation-workflow-integrations/api-keys-integration/
+Pumble|access|No verified public developer API documentation found; integrations are mostly app-level/Zapier-style.|Self-serve: any member can install the API add-on and create a key, free tier included.|2026-12-30|https://pumble.com/help/integrations/automation-workflow-integrations/api-keys-integration/
+Pumble|surface|No public REST or GraphQL surface verified from official docs.|HTTP API for messages, reactions and more, with Swagger documentation.|2026-12-30|https://pumble.com/help/integrations/automation-workflow-integrations/api-keys-integration/
+Pumble|mcp|No official MCP found.|Official Pumble MCP server.|2026-12-30|https://pumble.com/help/integrations/automation-workflow-integrations/how-to-use-the-pumble-mcp-server/
+Pumble|verdict|Not buildable yet|Ready|2026-12-30|https://pumble.com/help/integrations/automation-workflow-integrations/api-keys-integration/
+Pumble|blocker|Public API docs/auth could not be verified; needs vendor confirmation.|The API add-on must be installed in each workspace.|2026-12-30|https://pumble.com/help/integrations/automation-workflow-integrations/api-keys-integration/
+Pumble|confidence|Low|Medium|2026-12-30|https://pumble.com/help/integrations/automation-workflow-integrations/api-keys-integration/
+Pumble|evidence|https://pumble.com/help/; https://pumble.com/integrations/|https://pumble.com/help/integrations/automation-workflow-integrations/api-keys-integration/; https://pumble.com/help/|2026-12-30|https://pumble.com/help/integrations/automation-workflow-integrations/api-keys-integration/
+Discord|mcp|Community MCP servers exist; no official Discord MCP found.|No official product MCP found; Discord's own server only searches its docs. Community servers exist.|2026-12-30|https://docs.discord.com/mcp
+WhatsApp Business|mcp|No official MCP found.|Official WhatsApp Business Tools MCP server in beta; it sends messages and manages the integration.|2026-12-30|https://developers.facebook.com/documentation/mcp/whatsapp-business-tools-mcp
+Aircall|mcp|No official MCP found.|Official Aircall MCP server; read-only.|2026-12-30|https://developer.aircall.io/docs/aircall-mcp-server-overview
+Vonage|mcp|No official MCP found.|Official Vonage MCP servers for the docs and the API.|2026-12-30|https://developer.vonage.com/en/mcp-server/overview
+Google Ads|auth_methods|OAuth2; developer token|OAuth2, tied to a Google Cloud project|2026-12-30|https://developers.google.com/google-ads/api/docs/access-levels
+Google Ads|access|Developer token is self-serve to request, but production/basic access requires Google review and manager account setup.|Self-serve test access after enabling the API in a Cloud project; production access requires Google review.|2026-12-30|https://developers.google.com/google-ads/api/docs/access-levels
+Google Ads|mcp|No official MCP found.|Official Google Ads API MCP server.|2026-12-30|https://developers.google.com/ads/blog/posts/2025/10/open-source-google-ads-api-mcp-server
+Google Ads|blocker|Developer token approval and Ads account compliance.|Access-level review and Ads account compliance.|2026-12-30|https://developers.google.com/google-ads/api/docs/access-levels
+Meta Ads|mcp|No official MCP found.|Official Meta Ads MCP server.|2026-12-30|https://developers.facebook.com/blog/post/2026/07/16/meta-ads-mcp-server/
+LinkedIn Ads|mcp|No official MCP found.|Official LinkedIn MCP server in early beta, for approved developer apps.|2026-12-30|https://www.linkedin.com/posts/manuel-kekeisen_linkedins-mcp-server-beta-activity-7501590303192072192-I7fb
+GoHighLevel|mcp|No official MCP found.|Official HighLevel MCP server.|2026-12-30|https://marketplace.gohighlevel.com/docs/other/mcp
+Mailchimp|mcp|No official MCP found.|Official Mailchimp MCP server.|2026-12-30|https://mailchimp.com/newsroom/mailchimp-launches-mcp-server-marketing-email/
+Klaviyo|mcp|No official MCP found.|Official Klaviyo MCP server.|2026-12-30|https://developers.klaviyo.com/en/docs/klaviyo_mcp_server
+systeme.io|mcp|Official MCP-style endpoint is documented by the vendor ecosystem; REST API is agent-friendly.|Official MCP server built into systeme.io.|2026-12-30|https://systeme.io/mcp
+Pinterest|mcp|No official MCP found.|No official MCP open to the public yet; Pinterest lists its server as coming soon and invite-only.|2026-12-30|https://help.pinterest.com/en/business/article/pinterest-mcp
+Threads (Meta)|mcp|No official MCP found.|No official Threads MCP found; Meta's Social Technologies server manages developer apps and searches the docs.|2026-12-30|https://developers.facebook.com/documentation/mcp
+SendGrid|mcp|No official MCP found.|No official SendGrid MCP with product actions found; Twilio's hosted server only searches the docs.|2026-12-30|https://www.twilio.com/docs/ai/mcp
+WooCommerce|mcp|Community MCP wrappers exist; no official WooCommerce MCP found.|Official WooCommerce MCP integration.|2026-12-30|https://developer.woocommerce.com/docs/features/mcp/
+BigCommerce|mcp|No official MCP found.|Official BigCommerce Storefront MCP server; a store management server is in early access.|2026-12-30|https://docs.bigcommerce.com/developer/api-reference/mcp/overview
+Salesforce Commerce Cloud|mcp|No official MCP found.|Official B2C Commerce developer MCP server with Admin API access.|2026-12-30|https://developer.salesforce.com/docs/commerce/b2c-commerce/guide/b2c-developer-tooling.html
+Magento (Adobe Commerce)|mcp|Community MCP wrappers exist; no official Adobe Commerce MCP found.|Official Adobe Commerce Shopper MCP server.|2026-12-30|https://experienceleague.adobe.com/en/docs/commerce/shopper-mcp/overview
+Squarespace|mcp|No official MCP found.|Official Squarespace MCP server.|2026-12-30|https://developers.squarespace.com/mcp
+Ecwid|mcp|No official MCP found.|No official product MCP found; Ecwid's server only searches its docs.|2026-12-30|https://docs.ecwid.com/llms.txt
+Gumroad|mcp|No official MCP found.|Official Gumroad MCP server.|2026-12-30|https://gumroad.com/mcp
+Amazon Selling Partner|auth_methods|Login with Amazon OAuth2; AWS SigV4 IAM|Login with Amazon OAuth2|2026-12-30|https://developer-docs.amazon.com/sp-api/changelog/sp-api-will-no-longer-require-aws-iam-or-aws-signature-version-4
+Amazon Selling Partner|surface|Very broad SP-API for orders, reports, catalog, listings, feeds, finance and notifications.|Very broad SP-API for orders, reports, catalog, listings, feeds, finance and notifications, plus GraphQL for Data Kiosk.|2026-12-30|https://developer-docs.amazon.com/sp-api/docs/data-kiosk-api
+Amazon Selling Partner|mcp|No official MCP found.|Official Amazon samples repository includes MCP servers for the API.|2026-12-30|https://github.com/amzn/selling-partner-api-samples
+Amazon Selling Partner|blocker|Developer profile approval, AWS signing, restricted data tokens and compliance.|Developer profile approval, restricted data tokens and compliance.|2026-12-30|https://developer-docs.amazon.com/sp-api/changelog/sp-api-will-no-longer-require-aws-iam-or-aws-signature-version-4
+fanbasis|what_it_does|Creator monetization and storefront platform.|Creator monetization and storefront platform, now called Commas.|2026-12-30|https://www.fanbasis.com/
+fanbasis|auth_methods|Unknown / no verified public API auth|API key|2026-12-30|https://apidocs.fan/
+fanbasis|access|No public developer API docs found; website is public but docs/auth were not discoverable.|Self-serve sandbox with its own dashboard and keys; live keys work once the account is verified.|2026-12-30|https://apidocs.fan/start-here/faq
+fanbasis|surface|No verified public REST/GraphQL surface.|REST API for checkout sessions, subscriptions, customers, transactions and webhooks, with an SDK and a CLI.|2026-12-30|https://apidocs.fan/
+fanbasis|mcp|No official MCP found.|Official Commas MCP server; the site calls it a beta.|2026-12-30|https://apidocs.fan/mcp/ai-agent
+fanbasis|verdict|Not buildable yet|Ready|2026-12-30|https://apidocs.fan/start-here/faq
+fanbasis|blocker|Vendor confirmation or partner documentation needed.|Account verification before live payments, and write actions that move money.|2026-12-30|https://apidocs.fan/start-here/faq
+fanbasis|confidence|Low|Medium|2026-12-30|https://apidocs.fan/
+fanbasis|evidence|https://www.fanbasis.com/|https://apidocs.fan/; https://www.fanbasis.com/|2026-12-30|https://apidocs.fan/
+DataForSEO|mcp|No official MCP found.|Official DataForSEO MCP server.|2026-12-30|https://dataforseo.com/model-context-protocol
+SE Ranking|mcp|No official MCP found.|Official SE Ranking MCP server.|2026-12-30|https://seranking.com/api/integrations/mcp/
+Ahrefs|mcp|No official MCP found.|Official Ahrefs MCP server.|2026-12-30|https://docs.ahrefs.com/mcp/docs/introduction
+MrScraper|mcp|No official MCP found.|Official MrScraper MCP server.|2026-12-30|https://github.com/mrscraper-com/mrscraper-mcp
+Waterfall.io|auth_methods|Unknown / partner-issued credentials likely|API key|2026-12-30|https://docs.waterfall.io/v1/authentication.md
+Waterfall.io|access|No public API docs found; product appears sales-led/partner gated.|Gated: the API docs are open, but the team hands out access and pricing on request.|2026-12-30|https://docs.waterfall.io/v1/authentication.md
+Waterfall.io|surface|No verified public API surface.|REST API for contact, company and phone enrichment, prospecting and email verification.|2026-12-30|https://docs.waterfall.io/
+Waterfall.io|mcp|No official MCP found.|Official Waterfall MCP server in a pilot, only for ChatGPT on the web.|2026-12-30|https://docs.waterfall.io/v1/mcp-connect.md
+Waterfall.io|blocker|Public docs/auth not discoverable; likely vendor partnership needed.|Customer access and pricing are given out on request.|2026-12-30|https://docs.waterfall.io/v1/authentication.md
+Waterfall.io|confidence|Low|Medium|2026-12-30|https://docs.waterfall.io/v1/authentication.md
+Waterfall.io|evidence|https://www.waterfall.io/|https://docs.waterfall.io/; https://www.waterfall.io/|2026-12-30|https://docs.waterfall.io/
+Clay|mcp|No official MCP found.|Official Clay MCP server.|2026-12-30|https://www.clay.com/mcp
+Netlify|mcp|No official MCP found.|Official Netlify MCP server.|2026-12-30|https://docs.netlify.com/build/build-with-ai/netlify-mcp-server/
+Cloudflare|surface|Extremely broad REST API across zones, DNS, Workers, Zero Trust, R2, D1 and more.|Extremely broad REST API across zones, DNS, Workers, Zero Trust, R2, D1 and more, plus a GraphQL Analytics API.|2026-12-30|https://developers.cloudflare.com/analytics/graphql-api/
+Neo4j|mcp|Community MCP servers exist; no official broad Neo4j MCP verified.|Official Neo4j MCP server.|2026-12-30|https://neo4j.com/docs/mcp/current/
+MongoDB Atlas|mcp|No official Atlas MCP found; community MongoDB MCP exists.|Official MongoDB MCP server; it covers Atlas.|2026-12-30|https://www.mongodb.com/docs/mcp-server/overview/
+Datadog|mcp|No official Datadog MCP found.|Official Datadog MCP server.|2026-12-30|https://docs.datadoghq.com/mcp_server.md
+Sentry|mcp|No official Sentry MCP found.|Official Sentry MCP server.|2026-12-30|https://github.com/getsentry/sentry-mcp
+Airtable|mcp|No official MCP found.|Official Airtable MCP server.|2026-12-30|https://support.airtable.com/docs/using-the-airtable-mcp-server
+Jira|mcp|Atlassian/third-party MCP options exist; official surface varies by product.|Official Atlassian MCP server covers Jira.|2026-12-30|https://support.atlassian.com/atlassian-rovo-mcp-server/docs/getting-started-with-the-atlassian-remote-mcp-server/
+Asana|mcp|No official MCP found.|Official Asana MCP server.|2026-12-30|https://developers.asana.com/docs/using-asanas-mcp-server
+Monday.com|mcp|No official MCP found.|Official monday.com MCP server.|2026-12-30|https://github.com/mondaycom/mcp
+ClickUp|mcp|No official MCP found.|Official ClickUp MCP server.|2026-12-30|https://developer.clickup.com/docs/connect-an-ai-assistant-to-clickups-mcp-server
+Coda|mcp|No official MCP found.|Official Coda MCP server in beta.|2026-12-30|https://help.coda.io/hc/en-us/articles/44722661982989
+Smartsheet|mcp|No official MCP found.|Official Smartsheet MCP server.|2026-12-30|https://developers.smartsheet.com/ai-mcp/smartsheet/mcp-server
+Harvest|mcp|No official MCP found.|Official Harvest MCP server.|2026-12-30|https://support.getharvest.com/hc/en-us/articles/46293697226381-Harvest-MCP
+Plaid|mcp|No official MCP found.|Official Plaid Dashboard MCP server.|2026-12-30|https://plaid.com/blog/plaid-mcp-ai-assistant-claude/
+Binance|mcp|No official MCP found.|Official Binance MCP server; it trades in a separate sub-account.|2026-12-30|https://developers.binance.com/en/docs/agent-native/mcp-server
+iPayX|what_it_does|AI/payment or fintech API platform with public docs site.|Audit service that compares the rate of a currency transaction with the market rate of its date.|2026-12-30|https://www.ipayx.ai/docs/api
+iPayX|auth_methods|API key / bearer token likely|API key / bearer token|2026-12-30|https://www.ipayx.ai/docs/api
+iPayX|access|Docs page is public and reachable; credential path appears account-based but was not fully verified.|Self-serve: a free key tied to an account.|2026-12-30|https://www.ipayx.ai/docs/api
+iPayX|surface|Documented API surface exists, but breadth/auth details need deeper account-level verification.|One documented REST endpoint for FX audits, up to 50 transactions per request.|2026-12-30|https://www.ipayx.ai/docs/api
+iPayX|mcp|No official MCP found.|Official iPayX MCP server.|2026-12-30|https://www.ipayx.ai/llms.txt
+iPayX|verdict|Investigate further|Ready|2026-12-30|https://www.ipayx.ai/docs/api
+iPayX|blocker|Docs are public but auth/access details need account validation.|Very narrow surface: it audits rates and moves no funds.|2026-12-30|https://www.ipayx.ai/llms.txt
+iPayX|confidence|Low|Medium|2026-12-30|https://www.ipayx.ai/docs/api
+iPayX|evidence|https://www.ipayx.ai/docs|https://www.ipayx.ai/docs/api; https://www.ipayx.ai/llms.txt|2026-12-30|https://www.ipayx.ai/docs/api
+QuickBooks|mcp|No official MCP found.|Official Intuit MCP server for QuickBooks Online.|2026-12-30|https://github.com/intuit/quickbooks-online-mcp-server
+Xero|mcp|No official MCP found.|Official Xero MCP server.|2026-12-30|https://github.com/XeroAPI/xero-mcp-server
+Brex|mcp|No official MCP found.|Official Brex MCP server in beta.|2026-12-30|https://developer.brex.com/docs/mcp
+Ramp|mcp|No official MCP found.|Official Ramp MCP server.|2026-12-30|https://docs.ramp.com/llms-guides/ramp-mcp.txt
+PitchBook|mcp|No official MCP found.|Official PitchBook MCP server for license holders.|2026-12-30|https://pitchbook.com/help/getting-started-pitchbook-data-mcp
+NotebookLM|auth_methods|No public NotebookLM API; Gemini APIs use API key/OAuth separately|Google OAuth2|2026-12-30|https://developers.google.com/notebook/docs/authentication
+NotebookLM|access|NotebookLM itself is not a public developer API; related Gemini/Workspace APIs are self-serve.|Self-serve and free during the public beta, with a Google Cloud project and a personal Google account.|2026-12-30|https://developers.google.com/notebook/docs/rate-limits
+NotebookLM|surface|No verified NotebookLM REST API; build against Gemini/Drive/Docs instead, not NotebookLM directly.|Gemini Notebook REST API in public preview to create notebooks and add sources; the business edition has its own API.|2026-12-30|https://developers.google.com/notebook/docs
+NotebookLM|mcp|No official NotebookLM MCP found.|Official Gemini Notebook MCP server in public preview.|2026-12-30|https://developers.google.com/notebook/docs/mcp
+NotebookLM|verdict|Not buildable directly|Ready|2026-12-30|https://developers.google.com/notebook/docs/quickstart
+NotebookLM|blocker|Product lacks public API; use Gemini Enterprise/Workspace APIs as adjacent path.|Pre-release API with request limits, for personal Google accounts only so far.|2026-12-30|https://developers.google.com/notebook/docs
+NotebookLM|evidence|https://cloud.google.com/gemini/docs; https://support.google.com/notebooklm/|https://developers.google.com/notebook/docs; https://support.google.com/notebooklm/|2026-12-30|https://developers.google.com/notebook/docs
+Fathom|mcp|Community Fathom MCP exists; no official MCP verified.|Official Fathom MCP server.|2026-12-30|https://developers.fathom.ai/mcp-docs/index.md
+Reducto|mcp|Docs expose agent/MCP metadata; no broad official MCP product beyond docs metadata verified.|Official Reducto MCP server.|2026-12-30|https://docs.reducto.ai/mcp-server
+higgsfield|auth_methods|CLI login/session; API auth not clearly public|API key ID and secret|2026-12-30|https://docs.higgsfield.ai/docs/authentication
+higgsfield|access|CLI page is public, but stable public API/auth docs were not verified.|Self-serve: keys are created in the Higgsfield Console.|2026-12-30|https://docs.higgsfield.ai/docs/authentication
+higgsfield|surface|CLI/product surface exists; public REST API breadth is unclear.|Documented REST API for image and video generation with queued jobs, polling and webhooks.|2026-12-30|https://docs.higgsfield.ai/docs
+higgsfield|mcp|No official MCP found.|Official Higgsfield MCP server.|2026-12-30|https://higgsfield.ai/cli
+higgsfield|verdict|Investigate further|Ready|2026-12-30|https://docs.higgsfield.ai/docs/authentication
+higgsfield|blocker|Need vendor docs for API auth, quotas and allowed automation.|Each generation is paid from the account balance.|2026-12-30|https://docs.higgsfield.ai/docs/concepts/billing-and-retention
+higgsfield|confidence|Low|Medium|2026-12-30|https://docs.higgsfield.ai/docs/authentication
+higgsfield|evidence|https://higgsfield.ai/cli; https://higgsfield.ai/|https://docs.higgsfield.ai/docs; https://higgsfield.ai/cli|2026-12-30|https://docs.higgsfield.ai/docs
+Mermaid CLI|mcp|No official MCP required; easy local tool wrapper.|No official MCP for the CLI; the hosted Mermaid product has its own server. Easy local tool wrapper.|2026-12-30|https://mermaid.ai/docs/ai/mcp-server
+YouTube Transcript|mcp|No official MCP found.|Official TranscriptAPI MCP server.|2026-12-30|https://transcriptapi.com/docs/mcp
+Grain|auth_methods|Workspace access token; OAuth2|Personal access token; workspace access token; OAuth2|2026-12-30|https://support.grain.com/en/articles/15507288-grain-api
+Grain|access|API docs are public; workspace API requires Business plan/admin access for broad workspace data.|Self-serve personal tokens on every plan, including Free; workspace tokens need a Business or Enterprise plan and an admin.|2026-12-30|https://support.grain.com/en/articles/15507288-grain-api
+Grain|mcp|No official MCP found.|Official Grain MCP server.|2026-12-30|https://developers.grain.com/mcp
+Grain|verdict|Ready with plan|Ready|2026-12-30|https://support.grain.com/en/articles/15507288-grain-api
+Grain|blocker|Business-plan gate and meeting-data privacy.|A personal token only reaches what its user can see; meeting-data privacy.|2026-12-30|https://support.grain.com/en/articles/15507288-grain-api
